@@ -18,26 +18,39 @@ Future<void> copyToClipboard(String text) async {
 }
 
 /// 用 WinForms 的 OpenFileDialog 选一个程序/脚本路径。
-Future<String?> pickFileDialog() async {
+/// 结果通过 `TBXBT64:` + base64(UTF-8) 输出，避免控制台代码页导致中文路径乱码。
+Future<({String? path, String error})> pickFileDialogResult() async {
   const script = r'''
+$ProgressPreference = 'SilentlyContinue'
+[Console]::OutputEncoding=[System.Text.Encoding]::UTF8
 Add-Type -AssemblyName System.Windows.Forms
 $d = New-Object System.Windows.Forms.OpenFileDialog
 $d.Title = '选择程序'
 $d.Filter = '可执行文件与脚本|*.exe;*.bat;*.cmd;*.ps1|所有文件|*.*'
 $d.CheckFileExists = $true
 if ($d.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
-  [Console]::OutputEncoding=[System.Text.Encoding]::UTF8
-  Write-Output $d.FileName
+  Write-Output ('TBXBT64:' + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($d.FileName)))
 }
 ''';
   try {
     final r = await runPsEncoded(script, timeout: const Duration(minutes: 3));
     final out = ((r.stdout ?? '') as String).trim();
-    return out.isEmpty ? null : out;
-  } catch (_) {
-    return null;
+    final m = RegExp(r'TBXBT64:([A-Za-z0-9+/=]+)').firstMatch(out);
+    if (m == null) {
+      if (r.exitCode != 0) {
+        final err = ((r.stderr ?? '') as String).trim();
+        return (path: null, error: err.isEmpty ? 'PowerShell 退出码 ${r.exitCode}' : err);
+      }
+      return (path: null, error: ''); // 用户取消
+    }
+    return (path: utf8.decode(base64Decode(m.group(1)!)), error: '');
+  } catch (e) {
+    return (path: null, error: '$e');
   }
 }
+
+/// 兼容旧调用：返回选中的路径，取消或失败返回 null。
+Future<String?> pickFileDialog() async => (await pickFileDialogResult()).path;
 
 /// 定位 TuneBoxShell.exe（负责以中完整性在资源管理器中显示文件；提权时自动降级）。
 Future<String> ensureShellHelper() async {

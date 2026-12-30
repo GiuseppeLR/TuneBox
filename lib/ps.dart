@@ -34,9 +34,14 @@ String encodePsCommand(String script) {
   return base64Encode(bytes);
 }
 
+String _decodeTolerant(List<int>? bytes) =>
+    bytes == null ? '' : utf8.decode(bytes, allowMalformed: true);
+
 Future<ProcessResult> runPsEncoded(String script,
-    {Duration timeout = const Duration(seconds: 40)}) {
-  return Process.run(
+    {Duration timeout = const Duration(seconds: 40)}) async {
+  // 按字节读取再宽松解码：stderr 可能是 PowerShell 的 CLIXML 进度记录（含 GBK 中文），
+  // 严格 UTF-8 解码会抛 FormatException，导致调用方（如文件选择框）无提示地失败。
+  final r = await Process.run(
     powershellExe(),
     [
       '-NoProfile',
@@ -46,9 +51,15 @@ Future<ProcessResult> runPsEncoded(String script,
       '-EncodedCommand',
       encodePsCommand(script),
     ],
-    stdoutEncoding: utf8,
-    stderrEncoding: utf8,
+    stdoutEncoding: null,
+    stderrEncoding: null,
   ).timeout(timeout);
+  return ProcessResult(
+    r.pid,
+    r.exitCode,
+    _decodeTolerant(r.stdout as List<int>?),
+    _decodeTolerant(r.stderr as List<int>?),
+  );
 }
 
 /// 运行 PowerShell 脚本并把 stdout 当作 JSON 解析；失败返回 null。

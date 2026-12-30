@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import '../builtin.dart';
 import '../native.dart';
@@ -89,7 +89,13 @@ class _TuningViewState extends State<TuningView> {
   // ---------------- FSO ----------------
 
   Future<void> _pickFso() async {
-    final path = await pickFileDialog();
+    final res = await pickFileDialogResult();
+    if (!mounted) return;
+    if (res.error.isNotEmpty) {
+      setState(() => _fsoStatus = '选择文件失败：${res.error}');
+      return;
+    }
+    final path = res.path;
     if (path == null || path.isEmpty) return;
     final r = await disableFsoForExe(path);
     if (!mounted) return;

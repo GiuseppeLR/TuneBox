@@ -278,11 +278,23 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _pickPath(ToolItem item) async {
-    final path = await pickFileDialog();
-    if (path == null || path.isEmpty) return;
+    final r = await pickFileDialogResult();
+    if (!mounted) return;
+    if (r.error.isNotEmpty) {
+      showSnack(context, '选择文件失败：${r.error}');
+      return;
+    }
+    final path = r.path;
+    if (path == null || path.isEmpty) return; // 用户取消
+    if (!File(path).existsSync()) {
+      showSnack(context, '文件不存在：$path');
+      return;
+    }
     _scanner.setCustomPath(item.id, path);
     _selectedId = item.id;
     await _rescan();
+    if (!mounted) return;
+    showSnack(context, '已把「${item.name}」的路径设为：$path');
   }
 
   Future<void> _openToolsDir() async {
