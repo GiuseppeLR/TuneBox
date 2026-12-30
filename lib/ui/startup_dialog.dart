@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../models.dart';
 import '../shell_ops.dart';
 import '../system_probe.dart';
 import 'theme.dart';
 
 class StartupDialog extends StatefulWidget {
-  const StartupDialog({super.key});
+  StartupDialog({super.key});
 
   @override
   State<StartupDialog> createState() => _StartupDialogState();
@@ -50,20 +50,20 @@ class _StartupDialogState extends State<StartupDialog> {
 
   Color _sourceColor(StartupEntry e) {
     if (e.isFolder) return kOk;
-    if (e.source.startsWith('HKCU')) return const Color(0xFF7AAAFF);
-    return const Color(0xFFBEAAFF);
+    if (e.source.startsWith('HKCU')) return kTagBlueFg;
+    return kTagPurpleFg;
   }
 
   Color _sourceBg(StartupEntry e) {
-    if (e.isFolder) return const Color(0xFF1C3A2E);
-    if (e.source.startsWith('HKCU')) return const Color(0xFF1C2E54);
-    return const Color(0xFF302556);
+    if (e.isFolder) return kOkBg;
+    if (e.source.startsWith('HKCU')) return kTagBlueBg;
+    return kTagPurpleBg;
   }
 
   Widget _row(StartupEntry e) {
     final color = _sourceColor(e);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
           Container(
@@ -79,7 +79,7 @@ class _StartupDialogState extends State<StartupDialog> {
               color: color,
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,15 +88,15 @@ class _StartupDialogState extends State<StartupDialog> {
                   e.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
+                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 2),
                 Text(
                   e.command,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Color(0xFF7C889B),
+                  style: TextStyle(
+                    color: kFaint3,
                     fontSize: 11.5,
                     fontFamily: 'Consolas',
                   ),
@@ -104,7 +104,7 @@ class _StartupDialogState extends State<StartupDialog> {
               ],
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Tag(text: e.source, color: color, bg: _sourceBg(e)),
         ],
       ),
@@ -127,80 +127,80 @@ class _StartupDialogState extends State<StartupDialog> {
     final fold = _all.length - reg;
 
     return Dialog(
-      insetPadding: const EdgeInsets.all(24),
+      insetPadding: EdgeInsets.all(24),
       child: SizedBox(
         width: 980,
         height: 640,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+          padding: EdgeInsets.fromLTRB(18, 16, 18, 14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  const Text('开机启动项', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
-                  const Spacer(),
+                  Text('开机启动项', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+                  Spacer(),
                   IconButton(
                     onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.close, color: kSub),
+                    icon: Icon(Icons.close, color: kSub),
                     tooltip: '关闭',
                   ),
                 ],
               ),
-              const SizedBox(height: 2),
+              SizedBox(height: 2),
               Text(
                 '共 ${_all.length} 项 · 注册表 $reg 项 · 启动文件夹 $fold 项（只读查看，不修改任何启动项）',
-                style: const TextStyle(color: kSub, fontSize: 12),
+                style: TextStyle(color: kSub, fontSize: 12),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               Row(
                 children: [
                   PillTab(text: '全部 ${_all.length}', active: _filter == 'all', onTap: () => setState(() => _filter = 'all')),
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8),
                   PillTab(text: '注册表 $reg', active: _filter == 'reg', onTap: () => setState(() => _filter = 'reg')),
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8),
                   PillTab(text: '启动文件夹 $fold', active: _filter == 'folder', onTap: () => setState(() => _filter = 'folder')),
-                  const Spacer(),
+                  Spacer(),
                   SizedBox(
                     width: 240,
                     child: TextField(
                       controller: _search,
                       onChanged: (_) => setState(() {}),
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         hintText: '搜索名称 / 来源 / 命令',
-                        prefixIcon: Icon(Icons.search, size: 18, color: Color(0xFF6B7688)),
+                        prefixIcon: Icon(Icons.search, size: 18, color: kFaint),
                         prefixIconConstraints: BoxConstraints(minWidth: 34, minHeight: 24),
                       ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
-              const Divider(height: 1, color: kBorder),
+              SizedBox(height: 10),
+              Divider(height: 1, color: kBorder),
               Expanded(
                 child: _loading
-                    ? const Center(child: CircularProgressIndicator(strokeWidth: 2.5))
+                    ? Center(child: CircularProgressIndicator(strokeWidth: 2.5))
                     : (list.isEmpty
                         ? Center(
                             child: Text(
                               _all.isEmpty ? '未发现开机启动项。' : '没有匹配的启动项。',
-                              style: const TextStyle(color: kSub),
+                              style: TextStyle(color: kSub),
                             ),
                           )
                         : ListView.separated(
-                            padding: const EdgeInsets.symmetric(vertical: 4),
+                            padding: EdgeInsets.symmetric(vertical: 4),
                             itemCount: list.length,
-                            separatorBuilder: (_, __) => const Divider(height: 1, color: Color(0x14FFFFFF)),
+                            separatorBuilder: (_, __) => Divider(height: 1, color: kDividerSoft),
                             itemBuilder: (context, i) => _row(list[i]),
                           )),
               ),
-              const SizedBox(height: 6),
+              SizedBox(height: 6),
               Row(
                 children: [
                   AppButton(text: '复制全部', icon: Icons.copy_rounded, onPressed: _all.isEmpty ? null : _copyAll),
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8),
                   AppButton(text: '刷新', icon: Icons.refresh_rounded, onPressed: _load),
-                  const Spacer(),
+                  Spacer(),
                   AppButton(text: '关闭', primary: true, onPressed: () => Navigator.pop(context)),
                 ],
               ),

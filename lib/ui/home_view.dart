@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
@@ -20,7 +20,7 @@ class HomeView extends StatefulWidget {
   final ValueChanged<int> onGoTab;
   final VoidCallback onExpert;
 
-  const HomeView({
+  HomeView({
     super.key,
     required this.appDir,
     required this.states,
@@ -94,7 +94,7 @@ class _HomeViewState extends State<HomeView> {
   }
 
   void _openStartup() {
-    showDialog<void>(context: context, builder: (_) => const StartupDialog());
+    showDialog<void>(context: context, builder: (_) => StartupDialog());
   }
 
   @override
@@ -110,12 +110,12 @@ class _HomeViewState extends State<HomeView> {
     }
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 2, 20, 20),
+      padding: EdgeInsets.fromLTRB(20, 2, 20, 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _heroCard(),
-          const SizedBox(height: 14),
+          SizedBox(height: 14),
           IntrinsicHeight(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -129,7 +129,7 @@ class _HomeViewState extends State<HomeView> {
                     () => widget.onGoTab(2),
                   ),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: 12),
                 Expanded(
                   child: _tile(
                     Icons.list_alt_rounded,
@@ -139,7 +139,7 @@ class _HomeViewState extends State<HomeView> {
                     _openStartup,
                   ),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: 12),
                 Expanded(
                   child: _tile(
                     Icons.description_outlined,
@@ -149,7 +149,7 @@ class _HomeViewState extends State<HomeView> {
                     _report,
                   ),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: 12),
                 Expanded(
                   child: _tile(
                     Icons.apps_rounded,
@@ -162,9 +162,9 @@ class _HomeViewState extends State<HomeView> {
               ],
             ),
           ),
-          const SizedBox(height: 14),
+          SizedBox(height: 14),
           _favCard(favs),
-          const SizedBox(height: 14),
+          SizedBox(height: 14),
           _expertCard(),
         ],
       ),
@@ -174,15 +174,15 @@ class _HomeViewState extends State<HomeView> {
   Widget _heroCard() {
     return Container(
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF22345F), Color(0xFF1F232B)],
+        gradient: LinearGradient(
+          colors: [kSelectedBg, kHeroTo],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFF31436B)),
+        border: Border.all(color: kHeroBorder),
       ),
-      padding: const EdgeInsets.fromLTRB(24, 20, 24, 20),
+      padding: EdgeInsets.fromLTRB(24, 20, 24, 20),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -193,29 +193,29 @@ class _HomeViewState extends State<HomeView> {
               color: kAccent.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(16),
             ),
-            child: const Icon(Icons.rocket_launch_rounded, size: 34, color: kAccent),
+            child: Icon(Icons.rocket_launch_rounded, size: 34, color: kAccent),
           ),
-          const SizedBox(width: 18),
+          SizedBox(width: 18),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('一键游戏优化',
+                Text('一键游戏优化',
                     style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
-                const SizedBox(height: 5),
-                const Text(
+                SizedBox(height: 5),
+                Text(
                   '把电源切到高性能、系统计时精度拉到 0.5 ms、清掉待机内存，然后直接启动游戏。',
                   style: TextStyle(color: kSub, fontSize: 13),
                 ),
-                const SizedBox(height: 9),
+                SizedBox(height: 9),
                 Text(
                   _optStatus,
-                  style: const TextStyle(color: Color(0xFFB9C6DE), fontSize: 12.5, height: 1.5),
+                  style: TextStyle(color: kHeroText, fontSize: 12.5, height: 1.5),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 16),
+          SizedBox(width: 16),
           Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -225,7 +225,7 @@ class _HomeViewState extends State<HomeView> {
                 icon: Icons.bolt_rounded,
                 onPressed: _busy ? null : _applyOptimize,
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               AppButton(text: '恢复默认', onPressed: _busy ? null : _restore),
             ],
           ),
@@ -236,22 +236,22 @@ class _HomeViewState extends State<HomeView> {
 
   Widget _tile(IconData icon, String title, String desc, String action, VoidCallback onTap) {
     return PanelCard(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      padding: EdgeInsets.fromLTRB(16, 14, 16, 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Icon(icon, size: 20, color: kAccent),
-              const SizedBox(width: 8),
-              Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+              SizedBox(width: 8),
+              Text(title, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
             ],
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Expanded(
-            child: Text(desc, style: const TextStyle(color: kSub, fontSize: 12.5, height: 1.45)),
+            child: Text(desc, style: TextStyle(color: kSub, fontSize: 12.5, height: 1.45)),
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           AppButton(text: action, small: true, onPressed: onTap),
         ],
       ),
@@ -261,23 +261,23 @@ class _HomeViewState extends State<HomeView> {
   Widget _favCard(List<ToolState> favs) {
     final found = favs.where((s) => s.found).toList();
     return PanelCard(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      padding: EdgeInsets.fromLTRB(16, 14, 16, 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Text('常用工具', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-              const Spacer(),
+              Text('常用工具', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+              Spacer(),
               AppButton(text: '全部工具', small: true, onPressed: () => widget.onGoTab(1)),
             ],
           ),
-          const SizedBox(height: 4),
-          const Text('点一下直接启动；找不到的工具可以去工具库指定路径或内置下载。',
+          SizedBox(height: 4),
+          Text('点一下直接启动；找不到的工具可以去工具库指定路径或内置下载。',
               style: TextStyle(color: kSub, fontSize: 12.5)),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           if (found.isEmpty)
-            const Text('暂时没有找到常用工具，去「全部工具」里看看吧。',
+            Text('暂时没有找到常用工具，去「全部工具」里看看吧。',
                 style: TextStyle(color: kSub, fontSize: 12.5))
           else
             Wrap(
@@ -293,7 +293,7 @@ class _HomeViewState extends State<HomeView> {
   Widget _favTile(ToolState st) {
     return Container(
       width: 178,
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      padding: EdgeInsets.fromLTRB(12, 10, 12, 10),
       decoration: BoxDecoration(
         color: kPanelHi,
         borderRadius: BorderRadius.circular(10),
@@ -306,11 +306,11 @@ class _HomeViewState extends State<HomeView> {
             st.item.name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
+            style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
           ),
-          const SizedBox(height: 2),
-          Text(st.item.category, style: const TextStyle(color: Color(0xFF6B7688), fontSize: 11.5)),
-          const SizedBox(height: 8),
+          SizedBox(height: 2),
+          Text(st.item.category, style: TextStyle(color: kFaint, fontSize: 11.5)),
+          SizedBox(height: 8),
           AppButton(
             text: st.item.needsAdmin ? '管理员启动' : '启动',
             small: true,
@@ -325,12 +325,12 @@ class _HomeViewState extends State<HomeView> {
   Widget _expertCard() {
     if (widget.expert) {
       return PanelCard(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        padding: EdgeInsets.fromLTRB(16, 14, 16, 14),
         child: Row(
           children: [
-            const Icon(Icons.tune_rounded, size: 20, color: kOk),
-            const SizedBox(width: 10),
-            const Expanded(
+            Icon(Icons.tune_rounded, size: 20, color: kOk),
+            SizedBox(width: 10),
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -343,19 +343,19 @@ class _HomeViewState extends State<HomeView> {
                 ],
               ),
             ),
-            const SizedBox(width: 12),
+            SizedBox(width: 12),
             AppButton(text: '打开进阶调优', onPressed: () => widget.onGoTab(4)),
           ],
         ),
       );
     }
     return PanelCard(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      padding: EdgeInsets.fromLTRB(16, 14, 16, 14),
       child: Row(
         children: [
-          const Icon(Icons.tune_rounded, size: 20, color: kSub),
-          const SizedBox(width: 10),
-          const Expanded(
+          Icon(Icons.tune_rounded, size: 20, color: kSub),
+          SizedBox(width: 10),
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -368,7 +368,7 @@ class _HomeViewState extends State<HomeView> {
               ],
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           AppButton(text: '进入专家模式', onPressed: widget.onExpert),
         ],
       ),

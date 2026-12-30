@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import '../builtin.dart';
@@ -8,7 +8,7 @@ import 'theme.dart';
 String _hex(int v) => '0x${(v & 0xFFFFFFFF).toRadixString(16).padLeft(8, '0').toUpperCase()}';
 
 class BuiltinView extends StatefulWidget {
-  const BuiltinView({super.key});
+  BuiltinView({super.key});
 
   @override
   State<BuiltinView> createState() => _BuiltinViewState();
@@ -128,14 +128,14 @@ class _BuiltinViewState extends State<BuiltinView> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('结束进程'),
+        title: Text('结束进程'),
         content: Text('确定结束 ${p.name}（PID ${p.pid}，${p.mb.toStringAsFixed(1)} MB）？\n未保存的数据可能丢失。'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('取消', style: TextStyle(color: kSub)),
+            child: Text('取消', style: TextStyle(color: kSub)),
           ),
-          TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('结束进程')),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text('结束进程')),
         ],
       ),
     );
@@ -190,7 +190,7 @@ class _BuiltinViewState extends State<BuiltinView> {
       builder: (ctx) => AlertDialog(
         title: Text(title),
         content: Text(content),
-        actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('关闭'))],
+        actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: Text('关闭'))],
       ),
     );
   }
@@ -281,7 +281,7 @@ class _BuiltinViewState extends State<BuiltinView> {
       _cpuProgress = 0;
       _cpuStatus = '运行中：0 / $_cpuSecs 秒（${Platform.numberOfProcessors} 线程满载）…';
     });
-    _cpuTimer = Timer.periodic(const Duration(milliseconds: 250), (t) {
+    _cpuTimer = Timer.periodic(Duration(milliseconds: 250), (t) {
       if (!mounted) {
         t.cancel();
         return;
@@ -316,7 +316,7 @@ class _BuiltinViewState extends State<BuiltinView> {
   Widget _drop<T>(T value, List<T> items, String Function(T) label, ValueChanged<T> onChanged) {
     return Container(
       height: 36,
-      padding: const EdgeInsets.symmetric(horizontal: 10),
+      padding: EdgeInsets.symmetric(horizontal: 10),
       decoration: BoxDecoration(
         color: kInput,
         borderRadius: BorderRadius.circular(8),
@@ -327,13 +327,13 @@ class _BuiltinViewState extends State<BuiltinView> {
           value: value,
           isDense: true,
           dropdownColor: kPanel,
-          icon: const Icon(Icons.expand_more, color: kSub, size: 18),
-          style: const TextStyle(color: kText, fontSize: 13, fontFamily: 'Microsoft YaHei UI'),
+          icon: Icon(Icons.expand_more, color: kSub, size: 18),
+          style: TextStyle(color: kText, fontSize: 13, fontFamily: 'Microsoft YaHei UI'),
           items: [
             for (final it in items)
               DropdownMenuItem<T>(
                 value: it,
-                child: Text(label(it), style: const TextStyle(color: kText, fontSize: 13)),
+                child: Text(label(it), style: TextStyle(color: kText, fontSize: 13)),
               ),
           ],
           onChanged: (v) {
@@ -347,24 +347,24 @@ class _BuiltinViewState extends State<BuiltinView> {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 18),
+      padding: EdgeInsets.fromLTRB(16, 4, 16, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _gameCard(),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           _microCard(),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           _mouseCard(),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           _dnsCard(),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           _cleanCard(),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           _procCard(),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           _pingCard(),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           _cpuCard(),
         ],
       ),
@@ -376,13 +376,13 @@ class _BuiltinViewState extends State<BuiltinView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('一键游戏优化', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 4),
-          const Text(
+          Text('一键游戏优化', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+          SizedBox(height: 4),
+          Text(
             '高性能电源计划 + 计时器分辨率 0.5 ms + 清理待机内存。可一键应用，也可单项调整或恢复。',
             style: TextStyle(color: kSub, fontSize: 12.5),
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -391,8 +391,8 @@ class _BuiltinViewState extends State<BuiltinView> {
               AppButton(text: '恢复默认设置', onPressed: _restore),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(_gameStatus, style: const TextStyle(color: kSub, fontSize: 12.5)),
+          SizedBox(height: 8),
+          Text(_gameStatus, style: TextStyle(color: kSub, fontSize: 12.5)),
         ],
       ),
     );
@@ -400,21 +400,21 @@ class _BuiltinViewState extends State<BuiltinView> {
 
   Widget _microRow(String label, List<Widget> buttons, String status) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5),
+      padding: EdgeInsets.symmetric(vertical: 5),
       child: Row(
         children: [
           SizedBox(
             width: 100,
-            child: Text(label, style: const TextStyle(color: kSub, fontSize: 12.5)),
+            child: Text(label, style: TextStyle(color: kSub, fontSize: 12.5)),
           ),
-          for (final b in buttons) ...[b, const SizedBox(width: 8)],
-          const SizedBox(width: 8),
+          for (final b in buttons) ...[b, SizedBox(width: 8)],
+          SizedBox(width: 8),
           Expanded(
             child: Text(
               status,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: Color(0xFF8C98AC), fontSize: 12),
+              style: TextStyle(color: kSub2, fontSize: 12),
             ),
           ),
         ],
@@ -427,9 +427,9 @@ class _BuiltinViewState extends State<BuiltinView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('系统微调：电源计划 / 计时器 / 待机内存',
+          Text('系统微调：电源计划 / 计时器 / 待机内存',
               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           _microRow('电源计划', [
             AppButton(text: '高性能', small: true, onPressed: () => _switchPlan(planHigh, '高性能')),
             AppButton(text: '平衡', small: true, onPressed: () => _switchPlan(planBalanced, '平衡')),
@@ -452,11 +452,11 @@ class _BuiltinViewState extends State<BuiltinView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('鼠标加速（FPS 优化）', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 4),
-          const Text('关闭 Windows「提高指针精确度」，让鼠标位移与准星更线性；可随时重新开启。',
+          Text('鼠标加速（FPS 优化）', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+          SizedBox(height: 4),
+          Text('关闭 Windows「提高指针精确度」，让鼠标位移与准星更线性；可随时重新开启。',
               style: TextStyle(color: kSub, fontSize: 12.5)),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -472,8 +472,8 @@ class _BuiltinViewState extends State<BuiltinView> {
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(_mouseStatus, style: const TextStyle(color: Color(0xFF8C98AC), fontSize: 12)),
+          SizedBox(height: 8),
+          Text(_mouseStatus, style: TextStyle(color: kSub2, fontSize: 12)),
         ],
       ),
     );
@@ -484,29 +484,29 @@ class _BuiltinViewState extends State<BuiltinView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('DNS 测速（Ping 延迟）', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 4),
-          const Text('测试常用公共 DNS 的 ping 平均延迟（各 3 次），仅测速，不修改系统 DNS 设置。',
+          Text('DNS 测速（Ping 延迟）', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+          SizedBox(height: 4),
+          Text('测试常用公共 DNS 的 ping 平均延迟（各 3 次），仅测速，不修改系统 DNS 设置。',
               style: TextStyle(color: kSub, fontSize: 12.5)),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           AppButton(
             text: _dnsTesting ? '测速中…' : '开始测速',
             primary: true,
             onPressed: _dnsTesting ? null : _doDnsTest,
           ),
           if (_dnsList.isNotEmpty) ...[
-            const SizedBox(height: 10),
+            SizedBox(height: 10),
             for (final d in _dnsList)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 3),
+                padding: EdgeInsets.symmetric(vertical: 3),
                 child: Row(
                   children: [
-                    SizedBox(width: 96, child: Text(d.name, style: const TextStyle(fontSize: 13))),
+                    SizedBox(width: 96, child: Text(d.name, style: TextStyle(fontSize: 13))),
                     SizedBox(
                       width: 112,
                       child: Text(
                         d.ip,
-                        style: const TextStyle(color: kSub, fontSize: 12, fontFamily: 'Consolas'),
+                        style: TextStyle(color: kSub, fontSize: 12, fontFamily: 'Consolas'),
                       ),
                     ),
                     Expanded(
@@ -531,11 +531,11 @@ class _BuiltinViewState extends State<BuiltinView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('系统清理', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 4),
-          const Text('清理临时文件（仅删除 1 天前的文件，占用中的自动跳过），或刷新 DNS 缓存。',
+          Text('系统清理', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+          SizedBox(height: 4),
+          Text('清理临时文件（仅删除 1 天前的文件，占用中的自动跳过），或刷新 DNS 缓存。',
               style: TextStyle(color: kSub, fontSize: 12.5)),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -549,8 +549,8 @@ class _BuiltinViewState extends State<BuiltinView> {
             ],
           ),
           if (_cleanStatus.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Text(_cleanStatus, style: const TextStyle(color: Color(0xFF8C98AC), fontSize: 12)),
+            SizedBox(height: 8),
+            Text(_cleanStatus, style: TextStyle(color: kSub2, fontSize: 12)),
           ],
         ],
       ),
@@ -564,9 +564,9 @@ class _BuiltinViewState extends State<BuiltinView> {
         children: [
           Row(
             children: [
-              const Text('进程管理（内存占用 Top 12）',
+              Text('进程管理（内存占用 Top 12）',
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-              const Spacer(),
+              Spacer(),
               AppButton(
                 text: '刷新',
                 small: true,
@@ -575,9 +575,9 @@ class _BuiltinViewState extends State<BuiltinView> {
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           if (_procsLoading && _procs.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.all(10),
               child: Center(
                 child: SizedBox(
@@ -589,7 +589,7 @@ class _BuiltinViewState extends State<BuiltinView> {
             ),
           for (final p in _procs)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 3),
+              padding: EdgeInsets.symmetric(vertical: 3),
               child: Row(
                 children: [
                   Expanded(
@@ -597,22 +597,22 @@ class _BuiltinViewState extends State<BuiltinView> {
                       p.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 13),
+                      style: TextStyle(fontSize: 13),
                     ),
                   ),
                   SizedBox(
                     width: 64,
-                    child: Text('${p.pid}', style: const TextStyle(color: kSub, fontSize: 12)),
+                    child: Text('${p.pid}', style: TextStyle(color: kSub, fontSize: 12)),
                   ),
                   SizedBox(
                     width: 88,
                     child: Text(
                       '${p.mb.toStringAsFixed(1)} MB',
                       textAlign: TextAlign.right,
-                      style: const TextStyle(color: kSub, fontSize: 12),
+                      style: TextStyle(color: kSub, fontSize: 12),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8),
                   AppButton(text: '结束', small: true, onPressed: () => _endProc(p)),
                 ],
               ),
@@ -627,42 +627,42 @@ class _BuiltinViewState extends State<BuiltinView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('网络延迟测试（ICMP Ping）',
+          Text('网络延迟测试（ICMP Ping）',
               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           Row(
             children: [
               SizedBox(
                 width: 200,
                 child: TextField(
                   controller: _host,
-                  decoration: const InputDecoration(hintText: '目标主机'),
+                  decoration: InputDecoration(hintText: '目标主机'),
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               SizedBox(
                 width: 96,
-                child: _drop<int>(_pingCount, const [10, 20, 50, 100], (v) => '$v 次',
+                child: _drop<int>(_pingCount, [10, 20, 50, 100], (v) => '$v 次',
                     (v) => setState(() => _pingCount = v)),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               AppButton(text: '开始测试', primary: true, onPressed: _pinging ? null : _startPing),
-              const SizedBox(width: 12),
+              SizedBox(width: 12),
               Expanded(
                 child: Text(
                   _pingSummary,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: kSub, fontSize: 12),
+                  style: TextStyle(color: kSub, fontSize: 12),
                 ),
               ),
             ],
           ),
           if (_pingLog.isNotEmpty) ...[
-            const SizedBox(height: 10),
+            SizedBox(height: 10),
             Container(
-              constraints: const BoxConstraints(maxHeight: 170),
-              padding: const EdgeInsets.all(10),
+              constraints: BoxConstraints(maxHeight: 170),
+              padding: EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: kInput,
                 borderRadius: BorderRadius.circular(8),
@@ -671,7 +671,7 @@ class _BuiltinViewState extends State<BuiltinView> {
               child: SingleChildScrollView(
                 child: SelectableText(
                   _pingLog,
-                  style: const TextStyle(fontFamily: 'Consolas', fontSize: 11.5, color: kSub, height: 1.5),
+                  style: TextStyle(fontFamily: 'Consolas', fontSize: 11.5, color: kSub, height: 1.5),
                 ),
               ),
             ),
@@ -686,36 +686,36 @@ class _BuiltinViewState extends State<BuiltinView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('CPU 压力测试（多线程满载）',
+          Text('CPU 压力测试（多线程满载）',
               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           Row(
             children: [
-              const Text('时长', style: TextStyle(color: kSub, fontSize: 12.5)),
-              const SizedBox(width: 10),
+              Text('时长', style: TextStyle(color: kSub, fontSize: 12.5)),
+              SizedBox(width: 10),
               SizedBox(
                 width: 100,
-                child: _drop<int>(_cpuSecs, const [30, 60, 120, 300], (v) => '$v 秒',
+                child: _drop<int>(_cpuSecs, [30, 60, 120, 300], (v) => '$v 秒',
                     (v) => setState(() => _cpuSecs = v)),
               ),
-              const SizedBox(width: 10),
+              SizedBox(width: 10),
               AppButton(text: '开始压力测试', primary: true, onPressed: _cpuRunning ? null : _startCpu),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               AppButton(text: '停止', onPressed: _cpuRunning ? _stopCpu : null),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
             child: LinearProgressIndicator(
               value: _cpuProgress,
               minHeight: 8,
-              backgroundColor: const Color(0xFF2A303B),
-              valueColor: const AlwaysStoppedAnimation(kAccent),
+              backgroundColor: kBtnBg,
+              valueColor: AlwaysStoppedAnimation(kAccent),
             ),
           ),
-          const SizedBox(height: 8),
-          Text(_cpuStatus, style: const TextStyle(color: kSub, fontSize: 12.5)),
+          SizedBox(height: 8),
+          Text(_cpuStatus, style: TextStyle(color: kSub, fontSize: 12.5)),
         ],
       ),
     );

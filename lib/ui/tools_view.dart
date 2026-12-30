@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 import '../models.dart';
@@ -15,16 +15,16 @@ Future<void> launchTool(BuildContext context, ToolState st, {bool asAdmin = fals
       final ok = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('创建系统还原点'),
-          content: const Text('将调用 Windows 系统保护创建还原点（需系统盘已开启「系统保护」，否则会失败）。\n继续？'),
+          title: Text('创建系统还原点'),
+          content: Text('将调用 Windows 系统保护创建还原点（需系统盘已开启「系统保护」，否则会失败）。\n继续？'),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('取消', style: TextStyle(color: kSub)),
+              child: Text('取消', style: TextStyle(color: kSub)),
             ),
             TextButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('继续'),
+              child: Text('继续'),
             ),
           ],
         ),
@@ -86,7 +86,7 @@ Future<void> launchTool(BuildContext context, ToolState st, {bool asAdmin = fals
     } else {
       await Process.start(
         path,
-        const [],
+        [],
         workingDirectory: p.dirname(path),
         mode: ProcessStartMode.detached,
       );
@@ -133,7 +133,7 @@ class ToolsView extends StatelessWidget {
   final Future<void> Function(ToolItem) onPickPath;
   final Future<void> Function() onRescan;
 
-  const ToolsView({
+  ToolsView({
     super.key,
     required this.filtered,
     required this.categories,
@@ -150,29 +150,29 @@ class ToolsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!loaded) {
-      return const Center(child: CircularProgressIndicator(strokeWidth: 2.5));
+      return Center(child: CircularProgressIndicator(strokeWidth: 2.5));
     }
     return Row(
       children: [
         SizedBox(
           width: 200,
           child: ListView.builder(
-            padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+            padding: EdgeInsets.fromLTRB(12, 8, 8, 8),
             itemCount: categories.length,
             itemBuilder: (context, i) {
               final name = categories[i];
               final active = name == category;
               final count = categoryCounts[name] ?? 0;
               return Padding(
-                padding: const EdgeInsets.only(bottom: 4),
+                padding: EdgeInsets.only(bottom: 4),
                 child: Material(
-                  color: active ? const Color(0xFF22345F) : Colors.transparent,
+                  color: active ? kSelectedBg : Colors.transparent,
                   borderRadius: BorderRadius.circular(9),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(9),
                     onTap: () => onCategory(name),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 9),
                       child: Row(
                         children: [
                           Expanded(
@@ -190,7 +190,7 @@ class ToolsView extends StatelessWidget {
                           Text(
                             '$count',
                             style: TextStyle(
-                              color: active ? const Color(0xFF7FB0FF) : const Color(0xFF5F6B7C),
+                              color: active ? kSelectedFg : kFaint2,
                               fontSize: 12,
                             ),
                           ),
@@ -203,7 +203,7 @@ class ToolsView extends StatelessWidget {
             },
           ),
         ),
-        const VerticalDivider(width: 1, color: kBorder),
+        VerticalDivider(width: 1, color: kBorder),
         Expanded(
           child: Column(
             children: [
@@ -217,12 +217,12 @@ class ToolsView extends StatelessWidget {
   }
 
   Widget _buildList(BuildContext context) {
-    const headStyle = TextStyle(color: Color(0xFF6B7688), fontSize: 12, fontWeight: FontWeight.w600);
+    final headStyle = TextStyle(color: kFaint, fontSize: 12, fontWeight: FontWeight.w600);
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          child: const Row(
+          padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          child: Row(
             children: [
               SizedBox(width: 66, child: Text('状态', style: headStyle)),
               SizedBox(width: 10),
@@ -233,10 +233,10 @@ class ToolsView extends StatelessWidget {
             ],
           ),
         ),
-        const Divider(height: 1, color: kBorder),
+        Divider(height: 1, color: kBorder),
         Expanded(
           child: filtered.isEmpty
-              ? const Center(child: Text('没有匹配的工具。', style: TextStyle(color: kSub)))
+              ? Center(child: Text('没有匹配的工具。', style: TextStyle(color: kSub)))
               : ListView.builder(
                   itemCount: filtered.length,
                   itemBuilder: (context, i) {
@@ -247,9 +247,9 @@ class ToolsView extends StatelessWidget {
                       hoverColor: Colors.white.withValues(alpha: 0.04),
                       child: Container(
                         color: sel
-                            ? const Color(0xFF22345F)
-                            : (i.isOdd ? const Color(0x08FFFFFF) : Colors.transparent),
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                            ? kSelectedBg
+                            : (i.isOdd ? kZebra : Colors.transparent),
+                        padding: EdgeInsets.symmetric(horizontal: 14, vertical: 9),
                         child: Row(
                           children: [
                             SizedBox(
@@ -259,24 +259,24 @@ class ToolsView extends StatelessWidget {
                                 child: statusTagFor(st.found, st.builtin),
                               ),
                             ),
-                            const SizedBox(width: 10),
+                            SizedBox(width: 10),
                             SizedBox(
                               width: 220,
                               child: Text(
                                 st.item.name,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
+                                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
                               ),
                             ),
-                            const SizedBox(width: 10),
+                            SizedBox(width: 10),
                             SizedBox(
                               width: 96,
                               child: Text(
                                 st.item.category,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(color: kSub, fontSize: 12.5),
+                                style: TextStyle(color: kSub, fontSize: 12.5),
                               ),
                             ),
                             Expanded(
@@ -284,7 +284,7 @@ class ToolsView extends StatelessWidget {
                                 st.item.description,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(color: kSub, fontSize: 12.5),
+                                style: TextStyle(color: kSub, fontSize: 12.5),
                               ),
                             ),
                           ],
@@ -301,7 +301,7 @@ class ToolsView extends StatelessWidget {
   Widget _buildDetail(BuildContext context) {
     final st = selected;
     if (st == null) {
-      return const Padding(
+      return Padding(
         padding: EdgeInsets.fromLTRB(16, 0, 16, 14),
         child: PanelCard(
           padding: EdgeInsets.all(14),
@@ -329,9 +329,9 @@ class ToolsView extends StatelessWidget {
     final launchLabel = item.isPanel ? '打开' : (item.isSpecial ? '执行' : '启动');
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+      padding: EdgeInsets.fromLTRB(16, 0, 16, 14),
       child: PanelCard(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+        padding: EdgeInsets.fromLTRB(16, 12, 16, 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -341,30 +341,30 @@ class ToolsView extends StatelessWidget {
                   child: Text(
                     item.name,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
                   ),
                 ),
-                const SizedBox(width: 8),
-                Text('· ${item.category}', style: const TextStyle(color: kSub, fontSize: 12.5)),
+                SizedBox(width: 8),
+                Text('· ${item.category}', style: TextStyle(color: kSub, fontSize: 12.5)),
                 if (item.needsAdmin) ...[
-                  const SizedBox(width: 8),
-                  const Tag(text: '建议管理员', color: kWarn, bg: Color(0xFF3E321C)),
+                  SizedBox(width: 8),
+                  Tag(text: '建议管理员', color: kWarn, bg: kWarnBg),
                 ],
               ],
             ),
-            const SizedBox(height: 4),
-            Text(item.description, style: const TextStyle(color: kSub, fontSize: 12.5)),
-            const SizedBox(height: 6),
+            SizedBox(height: 4),
+            Text(item.description, style: TextStyle(color: kSub, fontSize: 12.5)),
+            SizedBox(height: 6),
             Tooltip(
               message: pathText,
               child: Text(
                 pathText,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Color(0xFF8C98AC), fontSize: 12),
+                style: TextStyle(color: kSub2, fontSize: 12),
               ),
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: 10),
             Wrap(
               spacing: 8,
               runSpacing: 8,

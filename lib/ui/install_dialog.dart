@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import '../models.dart';
@@ -9,7 +9,7 @@ class WingetInstallDialog extends StatefulWidget {
   final ToolItem item;
   final Future<void> Function() onDone;
 
-  const WingetInstallDialog({super.key, required this.item, required this.onDone});
+  WingetInstallDialog({super.key, required this.item, required this.onDone});
 
   @override
   State<WingetInstallDialog> createState() => _WingetInstallDialogState();
@@ -96,13 +96,13 @@ class _WingetInstallDialogState extends State<WingetInstallDialog> {
       child: AlertDialog(
         title: Row(
           children: [
-            const Icon(Icons.download_rounded, size: 20, color: kAccent),
-            const SizedBox(width: 8),
+            Icon(Icons.download_rounded, size: 20, color: kAccent),
+            SizedBox(width: 8),
             Expanded(
               child: Text(
                 '内置下载：${widget.item.name}',
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
               ),
             ),
           ],
@@ -117,13 +117,13 @@ class _WingetInstallDialogState extends State<WingetInstallDialog> {
                 widget.item.wingetCommand,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontFamily: 'Consolas', fontSize: 11.5, color: kSub),
+                style: TextStyle(fontFamily: 'Consolas', fontSize: 11.5, color: kSub),
               ),
-              const SizedBox(height: 10),
+              SizedBox(height: 10),
               Expanded(
                 child: Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(10),
+                  padding: EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     color: kInput,
                     borderRadius: BorderRadius.circular(8),
@@ -133,7 +133,7 @@ class _WingetInstallDialogState extends State<WingetInstallDialog> {
                     controller: _scroll,
                     child: SelectableText(
                       _log.toString(),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Consolas',
                         fontSize: 12,
                         color: kSub,
@@ -143,16 +143,16 @@ class _WingetInstallDialogState extends State<WingetInstallDialog> {
                   ),
                 ),
               ),
-              const SizedBox(height: 10),
+              SizedBox(height: 10),
               Row(
                 children: [
                   if (!_done)
-                    const SizedBox(
+                    SizedBox(
                       width: 16,
                       height: 16,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     ),
-                  if (!_done) const SizedBox(width: 8),
+                  if (!_done) SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       _done
@@ -175,12 +175,12 @@ class _WingetInstallDialogState extends State<WingetInstallDialog> {
           if (!_done)
             TextButton(
               onPressed: _cancel,
-              child: const Text('停止并关闭'),
+              child: Text('停止并关闭'),
             )
           else
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('关闭'),
+              child: Text('关闭'),
             ),
         ],
       ),

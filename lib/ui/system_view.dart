@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
@@ -14,7 +14,7 @@ class SystemView extends StatefulWidget {
   final String appDir;
   final List<ToolState> states;
 
-  const SystemView({super.key, required this.appDir, required this.states});
+  SystemView({super.key, required this.appDir, required this.states});
 
   @override
   State<SystemView> createState() => _SystemViewState();
@@ -63,14 +63,14 @@ class _SystemViewState extends State<SystemView> {
       await showDialog<void>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('HTML 报告已生成'),
+          title: Text('HTML 报告已生成'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SelectableText(f.path, style: const TextStyle(color: kSub, fontSize: 12.5)),
-              const SizedBox(height: 8),
-              const Text('路径已复制到剪贴板。', style: TextStyle(color: kSub, fontSize: 12)),
+              SelectableText(f.path, style: TextStyle(color: kSub, fontSize: 12.5)),
+              SizedBox(height: 8),
+              Text('路径已复制到剪贴板。', style: TextStyle(color: kSub, fontSize: 12)),
             ],
           ),
           actions: [
@@ -79,16 +79,16 @@ class _SystemViewState extends State<SystemView> {
                 Navigator.pop(ctx);
                 revealPath(f.path);
               },
-              child: const Text('在文件夹中显示'),
+              child: Text('在文件夹中显示'),
             ),
             TextButton(
               onPressed: () {
                 Navigator.pop(ctx);
                 WinNative.shellExecute('open', f.path);
               },
-              child: const Text('用浏览器打开'),
+              child: Text('用浏览器打开'),
             ),
-            FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('关闭')),
+            FilledButton(onPressed: () => Navigator.pop(ctx), child: Text('关闭')),
           ],
         ),
       );
@@ -101,14 +101,14 @@ class _SystemViewState extends State<SystemView> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('创建系统还原点'),
-        content: const Text('将调用 Windows 系统保护创建还原点。\n\n提示：需先为系统盘开启「系统保护」，否则会失败；\n路径：系统属性 → 系统保护 → 配置 → 启用系统保护。\n\n继续？'),
+        title: Text('创建系统还原点'),
+        content: Text('将调用 Windows 系统保护创建还原点。\n\n提示：需先为系统盘开启「系统保护」，否则会失败；\n路径：系统属性 → 系统保护 → 配置 → 启用系统保护。\n\n继续？'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('取消', style: TextStyle(color: kSub)),
+            child: Text('取消', style: TextStyle(color: kSub)),
           ),
-          TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('继续')),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text('继续')),
         ],
       ),
     );
@@ -120,7 +120,7 @@ class _SystemViewState extends State<SystemView> {
       builder: (ctx) => AlertDialog(
         title: Text(r.ok ? '还原点创建成功' : '还原点创建失败'),
         content: Text(r.message),
-        actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('关闭'))],
+        actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: Text('关闭'))],
       ),
     );
   }
@@ -138,7 +138,7 @@ class _SystemViewState extends State<SystemView> {
   }
 
   void _showStartup() {
-    showDialog<void>(context: context, builder: (_) => const StartupDialog());
+    showDialog<void>(context: context, builder: (_) => StartupDialog());
   }
 
   @override
@@ -146,7 +146,7 @@ class _SystemViewState extends State<SystemView> {
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+          padding: EdgeInsets.fromLTRB(16, 10, 16, 10),
           child: Row(
             children: [
               Wrap(
@@ -170,9 +170,9 @@ class _SystemViewState extends State<SystemView> {
         ),
         Expanded(
           child: _loading && _snap == null
-              ? const Center(child: CircularProgressIndicator(strokeWidth: 2.5))
+              ? Center(child: CircularProgressIndicator(strokeWidth: 2.5))
               : (_snap == null
-                  ? const Center(child: Text('采集失败。', style: TextStyle(color: kSub)))
+                  ? Center(child: Text('采集失败。', style: TextStyle(color: kSub)))
                   : _buildBody(_snap!)),
         ),
       ],
@@ -181,12 +181,12 @@ class _SystemViewState extends State<SystemView> {
 
   Widget _buildBody(SystemSnapshot s) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
+      padding: EdgeInsets.fromLTRB(16, 0, 16, 18),
       children: [
         _statsGrid(s),
-        const SizedBox(height: 12),
+        SizedBox(height: 12),
         _hardwareCard(s),
-        const SizedBox(height: 12),
+        SizedBox(height: 12),
         _processCard(s),
       ],
     );
@@ -237,25 +237,25 @@ class _SystemViewState extends State<SystemView> {
 
   Widget _statCard(String k, String v, String sub) {
     return PanelCard(
-      padding: const EdgeInsets.fromLTRB(14, 11, 14, 11),
+      padding: EdgeInsets.fromLTRB(14, 11, 14, 11),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(k, style: const TextStyle(color: Color(0xFF6B7688), fontSize: 11.5, letterSpacing: 0.4)),
-          const SizedBox(height: 3),
+          Text(k, style: TextStyle(color: kFaint, fontSize: 11.5, letterSpacing: 0.4)),
+          SizedBox(height: 3),
           Text(
             v,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, height: 1.35),
+            style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, height: 1.35),
           ),
           if (sub.isNotEmpty) ...[
-            const SizedBox(height: 2),
+            SizedBox(height: 2),
             Text(
               sub,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: Color(0xFF6B7688), fontSize: 11.5),
+              style: TextStyle(color: kFaint, fontSize: 11.5),
             ),
           ],
         ],
@@ -264,17 +264,17 @@ class _SystemViewState extends State<SystemView> {
   }
 
   Widget _kv(String k, String v) {
-    if (v.isEmpty) return const SizedBox.shrink();
+    if (v.isEmpty) return SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: EdgeInsets.symmetric(vertical: 4),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
             width: 108,
-            child: Text(k, style: const TextStyle(color: Color(0xFF6B7688), fontSize: 12.5)),
+            child: Text(k, style: TextStyle(color: kFaint, fontSize: 12.5)),
           ),
-          Expanded(child: Text(v, style: const TextStyle(fontSize: 13))),
+          Expanded(child: Text(v, style: TextStyle(fontSize: 13))),
         ],
       ),
     );
@@ -284,12 +284,12 @@ class _SystemViewState extends State<SystemView> {
     final timer = '${s.timerCurrentMs.isEmpty ? '未知' : '当前 ${s.timerCurrentMs} ms'}'
         '${s.timerFinestMs.isEmpty ? '' : ' · 最小可请求 ${s.timerFinestMs} ms'}';
     return PanelCard(
-      padding: const EdgeInsets.fromLTRB(16, 13, 16, 10),
+      padding: EdgeInsets.fromLTRB(16, 13, 16, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('系统与硬件', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 8),
+          Text('系统与硬件', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+          SizedBox(height: 8),
           _kv('主机名', s.computerName),
           _kv('主板', s.motherboard),
           _kv('BIOS', s.bios),
@@ -307,25 +307,25 @@ class _SystemViewState extends State<SystemView> {
   Widget _processCard(SystemSnapshot s) {
     final totalMb = s.ramTotalGb * 1024.0;
     return PanelCard(
-      padding: const EdgeInsets.fromLTRB(16, 13, 16, 12),
+      padding: EdgeInsets.fromLTRB(16, 13, 16, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('内存占用 Top ${s.processes.length}',
-              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 8),
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800)),
+          SizedBox(height: 8),
           if (s.processes.isEmpty)
-            const Text('（无数据）', style: TextStyle(color: kSub, fontSize: 12.5))
+            Text('（无数据）', style: TextStyle(color: kSub, fontSize: 12.5))
           else
             for (var i = 0; i < s.processes.length; i++)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 5),
+                padding: EdgeInsets.symmetric(vertical: 5),
                 child: Row(
                   children: [
                     SizedBox(
                       width: 26,
                       child: Text('${i + 1}',
-                          style: const TextStyle(color: Color(0xFF6B7688), fontSize: 12)),
+                          style: TextStyle(color: kFaint, fontSize: 12)),
                     ),
                     SizedBox(
                       width: 190,
@@ -333,7 +333,7 @@ class _SystemViewState extends State<SystemView> {
                         s.processes[i].name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 13),
+                        style: TextStyle(fontSize: 13),
                       ),
                     ),
                     Expanded(
@@ -344,8 +344,8 @@ class _SystemViewState extends State<SystemView> {
                               ? (s.processes[i].mb / totalMb).clamp(0.0, 1.0)
                               : 0,
                           minHeight: 7,
-                          backgroundColor: const Color(0xFF2A303B),
-                          valueColor: const AlwaysStoppedAnimation(kAccent),
+                          backgroundColor: kBtnBg,
+                          valueColor: AlwaysStoppedAnimation(kAccent),
                         ),
                       ),
                     ),
@@ -354,7 +354,7 @@ class _SystemViewState extends State<SystemView> {
                       child: Text(
                         '${s.processes[i].mb.toStringAsFixed(1)} MB',
                         textAlign: TextAlign.right,
-                        style: const TextStyle(color: kSub, fontSize: 12),
+                        style: TextStyle(color: kSub, fontSize: 12),
                       ),
                     ),
                   ],

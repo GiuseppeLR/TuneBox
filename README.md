@@ -1,12 +1,18 @@
-﻿# TuneBox · 调机工具箱
+# TuneBox · 调机工具箱
 
 面向 Windows 的游戏调机与硬件工具箱：把硬件监控、压测、帧率工具、系统优化、注册表调优、反作弊进程限制收进一个深色界面，并配了一个给新手用的「一键优化」首页。
 
-> 版本：**v2.2.1** · Windows 10/11 x64 · Flutter 桌面应用（Dart + Win32 FFI）
+> 版本：**v2.3.0** · Windows 10/11 x64 · Flutter 桌面应用（Dart + Win32 FFI）
 >
 > 项目地址：<https://github.com/GiuseppeLR/TuneBox>
 
 ![TuneBox 首页](docs/shot-home.png)
+
+## v2.3.0 新功能
+
+- **检查更新界面显示 Release 说明**：弹窗内直接渲染 GitHub Release 的 Markdown 正文（标题 / 列表 / 粗体 / 行内代码 / 链接 / 代码块 / 分割线），并显示版本号、发布名称、日期、当前版本与更新包大小
+- **应用内下载并安装更新**：无需打开浏览器 —— 点「下载并安装」→ 进度条按字节显示下载进度 → 自动校验 SHA-256（GitHub digest）→ 用系统 tar 解压到 `data\update\staging` → 点「重启并安装更新」后写入 PowerShell 更新助手，应用退出 → 自动覆盖 TuneBox.exe / flutter_windows.dll / native_assets.json / data\app.so / icudtl.dat / data\flutter_assets → 自动重新启动新版。用户数据（custom-paths.txt、tweaks-backup.json、ui-mode.txt、tools\、reports\）不受影响
+- **界面主题**：顶栏「主题」按钮，6 套配色：幽蓝（默认）/ 纯黑 OLED / 暮紫 / 森林绿 / 暖橙 / 浅色；点击立即生效并保存到 `data\theme.txt`，下次启动沿用（切换主题后整个界面会重建并回到首页）
 
 ## 功能一览
 

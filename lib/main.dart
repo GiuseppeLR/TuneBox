@@ -15,27 +15,46 @@ import 'ui/theme.dart';
 import 'ui/tools_view.dart';
 import 'ui/tuning_view.dart';
 import 'ui/update_dialog.dart';
+import 'ui/theme_dialog.dart';
 import 'update_check.dart';
 
 Future<void> main(List<String> args) async {
   WidgetsFlutterBinding.ensureInitialized();
+  loadThemeId();
   final skipAdmin = args.contains('--dev-skip-admin') ||
       Platform.environment['TUNEBOX_SKIP_ADMIN'] == '1';
   if (!skipAdmin && !WinNative.isElevated()) {
-    runApp(const AdminGateApp());
+    runApp(AdminGateApp());
     return;
   }
   var initialTab = 0;
   for (final a in args) {
     if (a.startsWith('--tab=')) initialTab = int.tryParse(a.substring(6)) ?? 0;
   }
-  runApp(TuneBoxApp(initialTab: initialTab));
+  runApp(_Root(initialTab: initialTab));
+}
+
+/// 根组件：监听主题切换，变化时重建整个应用（重新读取全局调色板）。
+class _Root extends StatelessWidget {
+  final int initialTab;
+
+  _Root({this.initialTab = 0});
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<int>(
+      valueListenable: gThemeTick,
+      builder: (context, tick, _) {
+        return TuneBoxApp(key: ValueKey('tb-$gThemeId-$tick'), initialTab: initialTab);
+      },
+    );
+  }
 }
 
 class TuneBoxApp extends StatelessWidget {
   final int initialTab;
 
-  const TuneBoxApp({super.key, this.initialTab = 0});
+  TuneBoxApp({super.key, this.initialTab = 0});
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +70,7 @@ class TuneBoxApp extends StatelessWidget {
 class HomePage extends StatefulWidget {
   final int initialTab;
 
-  const HomePage({super.key, this.initialTab = 0});
+  HomePage({super.key, this.initialTab = 0});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -84,7 +103,7 @@ class _HomePageState extends State<HomePage> {
     if (_tab >= 3) _expert = true;
     _init();
     // 启动 3 秒后静默检查一次更新；只有发现新版本才提示（失败/已最新不打扰）。
-    Future<void>.delayed(const Duration(seconds: 3), _autoCheckUpdate);
+    Future<void>.delayed(Duration(seconds: 3), _autoCheckUpdate);
   }
 
   Future<void> _autoCheckUpdate() async {
@@ -96,7 +115,7 @@ class _HomePageState extends State<HomePage> {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(
           content: Text('发现新版本 v${r.latest}'),
-          duration: const Duration(seconds: 12),
+          duration: Duration(seconds: 12),
           action: SnackBarAction(
             label: '查看',
             onPressed: () {
@@ -145,14 +164,14 @@ class _HomePageState extends State<HomePage> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Row(
+        title: Row(
           children: [
             Icon(Icons.help_outline_rounded, size: 20, color: kAccent),
             SizedBox(width: 8),
             Text('使用帮助', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
           ],
         ),
-        content: const SizedBox(
+        content: SizedBox(
           width: 520,
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -178,7 +197,7 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
         actions: [
-          FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('知道了')),
+          FilledButton(onPressed: () => Navigator.pop(ctx), child: Text('知道了')),
         ],
       ),
     );
@@ -186,17 +205,17 @@ class _HomePageState extends State<HomePage> {
 
   Widget _modeChip(String text, bool active, VoidCallback onTap) {
     return Material(
-      color: active ? const Color(0xFF2A3E66) : const Color(0xFF232833),
+      color: active ? kModeActiveBg : kPillBg,
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+          padding: EdgeInsets.symmetric(horizontal: 12, vertical: 5),
           child: Text(
             text,
             style: TextStyle(
-              color: active ? const Color(0xFF9DC0FF) : kSub,
+              color: active ? kModeActiveFg : kSub,
               fontSize: 11.5,
               fontWeight: FontWeight.w700,
             ),
@@ -341,10 +360,10 @@ class _HomePageState extends State<HomePage> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(22, 16, 22, 8),
+            padding: EdgeInsets.fromLTRB(22, 16, 22, 8),
             child: Row(
               children: [
-                const Column(
+                Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -355,58 +374,65 @@ class _HomePageState extends State<HomePage> {
                         style: TextStyle(color: kSub, fontSize: 12.5)),
                   ],
                 ),
-                const Spacer(),
+                Spacer(),
                 if (_tab == 1) ...[
                   SizedBox(
                     width: 260,
                     child: TextField(
                       controller: _search,
                       onChanged: (_) => setState(_fixSelection),
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         hintText: '搜索工具 / 用途 / 类别',
-                        prefixIcon: Icon(Icons.search, size: 18, color: Color(0xFF6B7688)),
+                        prefixIcon: Icon(Icons.search, size: 18, color: kFaint),
                         prefixIconConstraints: BoxConstraints(minWidth: 34, minHeight: 24),
                       ),
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  SizedBox(width: 10),
                   AppButton(
                     text: _scanning ? '扫描中…' : '扫描本机',
                     primary: true,
                     icon: Icons.refresh_rounded,
                     onPressed: _scanning ? null : _rescan,
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8),
                   AppButton(text: '工具目录', icon: Icons.folder_outlined, onPressed: _openToolsDir),
                 ],
               ],
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(22, 2, 22, 10),
+            padding: EdgeInsets.fromLTRB(22, 2, 22, 10),
             child: Row(
               children: [
                 PillTab(text: '首页', active: _tab == 0, onTap: () => setState(() => _tab = 0)),
-                const SizedBox(width: 8),
+                SizedBox(width: 8),
                 PillTab(text: '工具库', active: _tab == 1, onTap: () => setState(() => _tab = 1)),
-                const SizedBox(width: 8),
+                SizedBox(width: 8),
                 PillTab(text: '系统体检', active: _tab == 2, onTap: () => setState(() => _tab = 2)),
                 if (_expert) ...[
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8),
                   PillTab(text: '内置工具', active: _tab == 3, onTap: () => setState(() => _tab = 3)),
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8),
                   PillTab(text: '进阶调优', active: _tab == 4, onTap: () => setState(() => _tab = 4)),
                 ],
-                const Spacer(),
+                Spacer(),
+                AppButton(
+                  text: '主题',
+                  small: true,
+                  icon: Icons.palette_outlined,
+                  onPressed: () => showThemeDialog(context),
+                ),
+                SizedBox(width: 6),
                 AppButton(text: '使用帮助', small: true, icon: Icons.help_outline_rounded, onPressed: _showHelp),
-                const SizedBox(width: 6),
+                SizedBox(width: 6),
                 AppButton(
                   text: 'GitHub',
                   small: true,
                   icon: Icons.open_in_new_rounded,
                   onPressed: () => WinNative.shellExecute('open', kGithubUrl),
                 ),
-                const SizedBox(width: 6),
+                SizedBox(width: 6),
                 Stack(
                   clipBehavior: Clip.none,
                   children: [
@@ -423,19 +449,19 @@ class _HomePageState extends State<HomePage> {
                         child: Container(
                           width: 9,
                           height: 9,
-                          decoration: const BoxDecoration(
-                            color: Color(0xFFFF5A5A),
+                          decoration: BoxDecoration(
+                            color: kRedDot,
                             shape: BoxShape.circle,
                           ),
                         ),
                       ),
                   ],
                 ),
-                const SizedBox(width: 12),
-                const Text('模式', style: TextStyle(color: Color(0xFF5F6B7C), fontSize: 11)),
-                const SizedBox(width: 6),
+                SizedBox(width: 12),
+                Text('模式', style: TextStyle(color: kFaint2, fontSize: 11)),
+                SizedBox(width: 6),
                 _modeChip('简单', !_expert, () => _setExpert(false)),
-                const SizedBox(width: 6),
+                SizedBox(width: 6),
                 _modeChip('专家', _expert, () => _setExpert(true)),
               ],
             ),
@@ -467,16 +493,16 @@ class _HomePageState extends State<HomePage> {
                   onRescan: _rescan,
                 ),
                 SystemView(appDir: _appDir, states: _states),
-                if (_expert) const BuiltinView(),
-                if (_expert) const TuningView(),
+                if (_expert) BuiltinView(),
+                if (_expert) TuningView(),
               ],
             ),
           ),
           Container(
             height: 34,
-            padding: const EdgeInsets.symmetric(horizontal: 22),
-            decoration: const BoxDecoration(
-              border: Border(top: BorderSide(color: Color(0xFF262C37))),
+            padding: EdgeInsets.symmetric(horizontal: 22),
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: kPanelHi)),
             ),
             child: Row(
               children: [
@@ -485,12 +511,12 @@ class _HomePageState extends State<HomePage> {
                     _statusText(),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: kSub, fontSize: 11.5),
+                    style: TextStyle(color: kSub, fontSize: 11.5),
                   ),
                 ),
-                const SizedBox(width: 12),
-                const Text('需要管理员权限运行',
-                    style: TextStyle(color: Color(0xFF5F6B7C), fontSize: 11)),
+                SizedBox(width: 12),
+                Text('需要管理员权限运行',
+                    style: TextStyle(color: kFaint2, fontSize: 11)),
               ],
             ),
           ),
