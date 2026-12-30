@@ -68,6 +68,7 @@ class _HomePageState extends State<HomePage> {
   bool _scanning = false;
   bool _loaded = false;
   bool _expert = false;
+  bool _updateAvailable = false;
 
   @override
   void initState() {
@@ -81,6 +82,36 @@ class _HomePageState extends State<HomePage> {
     } catch (_) {}
     if (_tab >= 3) _expert = true;
     _init();
+    // 启动 3 秒后静默检查一次更新；只有发现新版本才提示（失败/已最新不打扰）。
+    Future<void>.delayed(const Duration(seconds: 3), _autoCheckUpdate);
+  }
+
+  Future<void> _autoCheckUpdate() async {
+    if (!mounted) return;
+    final r = await checkForUpdates();
+    if (!mounted) return;
+    if (r.ok && r.hasNew) {
+      setState(() => _updateAvailable = true);
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text('发现新版本 v${r.latest}'),
+          duration: const Duration(seconds: 12),
+          action: SnackBarAction(
+            label: '查看',
+            onPressed: () {
+              if (!context.mounted) return;
+              setState(() => _updateAvailable = false);
+              showUpdateDialog(context);
+            },
+          ),
+        ),
+      );
+    }
+  }
+
+  void _openUpdateDialog() {
+    if (_updateAvailable) setState(() => _updateAvailable = false);
+    showUpdateDialog(context);
   }
 
   void _saveMode() {
@@ -359,11 +390,29 @@ class _HomePageState extends State<HomePage> {
                   onPressed: () => WinNative.shellExecute('open', kGithubUrl),
                 ),
                 const SizedBox(width: 6),
-                AppButton(
-                  text: '检查更新',
-                  small: true,
-                  icon: Icons.system_update_alt_rounded,
-                  onPressed: () => showUpdateDialog(context),
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    AppButton(
+                      text: '检查更新',
+                      small: true,
+                      icon: Icons.system_update_alt_rounded,
+                      onPressed: _openUpdateDialog,
+                    ),
+                    if (_updateAvailable)
+                      Positioned(
+                        right: -2,
+                        top: -2,
+                        child: Container(
+                          width: 9,
+                          height: 9,
+                          decoration: const BoxDecoration(
+                            color: Color(0xFFFF5A5A),
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
                 const SizedBox(width: 12),
                 const Text('模式', style: TextStyle(color: Color(0xFF5F6B7C), fontSize: 11)),
