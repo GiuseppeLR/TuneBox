@@ -1,1 +1,1742 @@
-[{"id":"hwinfo","name":"HWiNFO64","category":"硬件监控","description":"温度、电压、频率、功耗实时监控与日志记录，调机全程开着看数据","exeNames":["HWiNFO64.exe","HWiNFO32.exe"],"probePaths":["%ProgramFiles%\\HWiNFO64\\HWiNFO64.exe","%ProgramFiles(x86)%\\HWiNFO64\\HWiNFO64.exe"],"wingetId":"REALiX.HWiNFO","wingetSource":"winget","url":"https://www.hwinfo.com/download/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"cpuz","name":"CPU-Z","category":"硬件监控","description":"CPU 型号、频率、电压、内存频率/时序速查","exeNames":["cpuz.exe","cpuz_x64.exe"],"probePaths":["%ProgramFiles%\\CPUID\\CPU-Z\\cpuz.exe","%ProgramFiles(x86)%\\CPUID\\CPU-Z\\cpuz.exe"],"wingetId":"CPUID.CPU-Z","wingetSource":"winget","url":"https://www.cpuid.com/softwares/cpu-z.html","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"gpuz","name":"GPU-Z","category":"硬件监控","description":"显卡型号、BIOS、温度和 PCIe 链路信息","exeNames":["GPU-Z.exe"],"probePaths":["%ProgramFiles%\\TechPowerUp GPU-Z\\GPU-Z.exe","%ProgramFiles(x86)%\\TechPowerUp GPU-Z\\GPU-Z.exe"],"wingetId":"TechPowerUp.GPU-Z","wingetSource":"winget","url":"https://www.techpowerup.com/gpuz/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"aida64","name":"AIDA64 Extreme","category":"硬件监控","description":"硬件信息 + 内存/缓存延迟与带宽基准，判断内存调优是否生效","exeNames":["aida64.exe"],"probePaths":["%ProgramFiles%\\AIDA64 Extreme\\aida64.exe","%ProgramFiles(x86)%\\AIDA64 Extreme\\aida64.exe","%ProgramFiles%\\Lavalys\\Everest\\aida64.exe"],"wingetId":"FinalWire.AIDA64.Extreme","wingetSource":"winget","url":"https://www.aida64.com/downloads","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"hwmonitor","name":"HWMonitor","category":"硬件监控","description":"轻量温度与电压监控","exeNames":["HWMonitor.exe"],"probePaths":["%ProgramFiles%\\CPUID\\HWMonitor\\HWMonitor.exe","%ProgramFiles(x86)%\\CPUID\\HWMonitor\\HWMonitor.exe"],"wingetId":"CPUID.HWMonitor","wingetSource":"winget","url":"https://www.cpuid.com/softwares/hwmonitor.html","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"zentimings","name":"ZenTimings","category":"硬件监控","description":"AMD 平台内存时序、FCLK/UCLK、电压一览，调内存必备","exeNames":["ZenTimings.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://zentimings.protonrom.com/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"tbtool","name":"图吧工具箱","category":"硬件监控","description":"集成硬件检测与烤机工具的同类工具箱，可作为补充","exeNames":["图吧工具箱.exe","TBTool.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://www.tbtool.cn/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"crystaldiskinfo","name":"CrystalDiskInfo","category":"硬件监控","description":"硬盘健康状态、温度、SMART，先排除硬件问题","exeNames":["DiskInfo64.exe","DiskInfoA64.exe","DiskInfo.exe"],"probePaths":["%ProgramFiles%\\CrystalDiskInfo\\DiskInfo64.exe","%ProgramFiles(x86)%\\CrystalDiskInfo\\DiskInfo64.exe"],"wingetId":"CrystalDewWorld.CrystalDiskInfo","wingetSource":"winget","url":"https://crystalmark.info/en/software/crystaldiskinfo/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"crystaldiskmark","name":"CrystalDiskMark","category":"硬件监控","description":"硬盘读写性能基准","exeNames":["DiskMark64.exe","DiskMarkA64.exe","DiskMark.exe"],"probePaths":["%ProgramFiles%\\CrystalDiskMark\\DiskMark64.exe","%ProgramFiles(x86)%\\CrystalDiskMark\\DiskMark64.exe"],"wingetId":"CrystalDewWorld.CrystalDiskMark","wingetSource":"winget","url":"https://crystalmark.info/en/software/crystaldiskmark/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"ryzenmaster","name":"AMD Ryzen Master","category":"超频调压","description":"PBO、Curve Optimizer、内存参数与传感器（系统内直接调）","exeNames":["AMD Ryzen Master.exe","RyzenMaster.exe"],"probePaths":["%ProgramFiles%\\AMD\\RyzenMaster\\bin\\AMD Ryzen Master.exe"],"wingetId":"","wingetSource":"winget","url":"https://www.amd.com/en/products/software/ryzen-master.html","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"xtu","name":"Intel XTU","category":"超频调压","description":"Intel 平台超频、降压、功耗墙调节","exeNames":["XTU.exe","Intel(R) Extreme Tuning Utility.exe"],"probePaths":["%ProgramFiles%\\Intel\\Intel(R) Extreme Tuning Utility\\Client\\XTU.exe"],"wingetId":"","wingetSource":"winget","url":"https://www.intel.com/content/www/us/en/download/17881/intel-extreme-tuning-utility-intel-xtu.html","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"afterburner","name":"MSI Afterburner","category":"超频调压","description":"显卡核心/显存超频、电压曲线、风扇曲线、功耗温度上限","exeNames":["MSIAfterburner.exe"],"probePaths":["%ProgramFiles(x86)%\\MSI Afterburner\\MSIAfterburner.exe","%ProgramFiles%\\MSI Afterburner\\MSIAfterburner.exe"],"wingetId":"Guru3D.Afterburner","wingetSource":"winget","url":"https://www.msi.com/Landing/afterburner/graphics-cards","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"throttlestop","name":"ThrottleStop","category":"超频调压","description":"Intel 笔记本降压、功耗墙解锁、睿频控制","exeNames":["ThrottleStop.exe"],"probePaths":[],"wingetId":"TechPowerUp.ThrottleStop","wingetSource":"winget","url":"https://www.techpowerup.com/download/techpowerup-throttlestop/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"nvpi","name":"NVIDIA Profile Inspector","category":"超频调压","description":"比显卡控制面板更细的驱动参数：预渲染帧数、低延迟模式底层开关","exeNames":["nvidiaProfileInspector.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://github.com/Orbmu2k/nvidiaProfileInspector/releases","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"dramcalc","name":"1usmus DRAM Calculator","category":"超频调压","description":"内存频率/时序方案计算参考（老平台更常用）","exeNames":["DRAM Calculator for Ryzen.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://www.techpowerup.com/download/ryzen-dram-calculator/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"occt","name":"OCCT","category":"压测验证","description":"一站式 CPU/内存/显卡/电源压力测试并自动抓错，交付前必跑","exeNames":["OCCT.exe"],"probePaths":["%ProgramFiles%\\OCCT\\OCCT.exe","%ProgramFiles(x86)%\\OCCT\\OCCT.exe","%LocalAppData%\\Programs\\OCCT\\OCCT.exe"],"wingetId":"OCBase.OCCT.Personal","wingetSource":"winget","url":"https://www.ocbase.com/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"tm5","name":"TestMem5 (TM5)","category":"压测验证","description":"内存超频快速抓错，配合 anta777 配置使用","exeNames":["TM5.exe","TestMem5.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://www.overclock.net/threads/testmem5.1716955/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"karhu","name":"Karhu RAM Test","category":"压测验证","description":"内存长测工具（付费），抓错效率高","exeNames":["Karhu RAM Test.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://www.karhusoftware.com/ramtest","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"memtest86","name":"MemTest86","category":"压测验证","description":"可引导内存检测，测裸机内存","exeNames":["MemTest86.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://www.memtest86.com/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"prime95","name":"Prime95","category":"压测验证","description":"CPU 极限发热与稳定性（Small FFT / Blend）","exeNames":["prime95.exe"],"probePaths":["%ProgramFiles%\\Prime95\\prime95.exe","%ProgramFiles(x86)%\\Prime95\\prime95.exe"],"wingetId":"mersenne.prime95","wingetSource":"winget","url":"https://www.mersenne.org/download/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"ycruncher","name":"y-cruncher","category":"压测验证","description":"CPU 与内存控制器压力测试，超频验证常用","exeNames":["y-cruncher.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"http://www.numberworld.org/y-cruncher/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"cinebench","name":"Cinebench","category":"压测验证","description":"CPU 性能基准与温度墙验证","exeNames":["Cinebench.exe","Cinebench R23.exe"],"probePaths":["%ProgramFiles%\\Maxon Cinebench R23\\Cinebench.exe"],"wingetId":"Maxon.CinebenchR23","wingetSource":"winget","url":"https://www.maxon.net/en/downloads/cinebench-downloads","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"corecycler","name":"CoreCycler","category":"压测验证","description":"逐核心测 PBO 负压/降压稳定性；脚本型工具，解压后可用「指定路径」指向入口","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://github.com/sp00n/CoreCycler","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"threedmark","name":"3DMark","category":"压测验证","description":"显卡基准测试与稳定性循环（Steam 或独立版）","exeNames":["3DMark.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://www.3dmark.com/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"furmark","name":"FurMark","category":"压测验证","description":"显卡烤机，看散热与功耗墙表现","exeNames":["FurMark.exe"],"probePaths":["%ProgramFiles%\\Geeks3D\\FurMark\\FurMark.exe"],"wingetId":"Geeks3D.FurMark.2","wingetSource":"winget","url":"https://geeks3d.com/furmark/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"heaven","name":"Unigine Heaven","category":"压测验证","description":"显卡图形基准与稳定性循环","exeNames":["Heaven.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://benchmark.unigine.com/heaven","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"bluescreenview","name":"BlueScreenView","category":"压测验证","description":"读取蓝屏 dump，定位是哪个驱动/模块出错","exeNames":["BlueScreenView.exe"],"probePaths":[],"wingetId":"NirSoft.BlueScreenView","wingetSource":"winget","url":"https://www.nirsoft.net/utils/blue_screen_view.html","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"whocrashed","name":"WhoCrashed","category":"压测验证","description":"蓝屏崩溃原因分析","exeNames":["WhoCrashed.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://www.resplendence.com/whocrashed","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"capframex","name":"CapFrameX","category":"帧率延迟","description":"帧时间采集与分析：平均帧、1% Low、帧时间曲线","exeNames":["CapFrameX.exe"],"probePaths":["%ProgramFiles%\\CapFrameX\\CapFrameX.exe"],"wingetId":"CXWorld.CapFrameX","wingetSource":"winget","url":"https://www.capframex.com/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"presentmon","name":"PresentMon","category":"帧率延迟","description":"底层帧呈现与延迟数据采集（命令行/GUI）","exeNames":["PresentMon.exe"],"probePaths":[],"wingetId":"Intel.PresentMon","wingetSource":"winget","url":"https://github.com/GameTechDev/PresentMon/releases","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"frameview","name":"NVIDIA FrameView","category":"帧率延迟","description":"N 卡帧率、帧时间、功耗统计","exeNames":["FrameView.exe"],"probePaths":[],"wingetId":"Nvidia.FrameView","wingetSource":"winget","url":"https://www.nvidia.com/en-us/geforce/technologies/frameview/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"rtss","name":"RTSS (RivaTuner)","category":"帧率延迟","description":"帧率上限、帧时间图叠加（一般随 Afterburner 安装）","exeNames":["RTSS.exe"],"probePaths":["%ProgramFiles(x86)%\\RivaTuner Statistics Server\\RTSS.exe","%ProgramFiles%\\RivaTuner Statistics Server\\RTSS.exe"],"wingetId":"Guru3D.RTSS","wingetSource":"winget","url":"https://www.guru3d.com/download/rtss-riva-tuner-statistics-server-download/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"latencymon","name":"LatencyMon","category":"帧率延迟","description":"DPC/ISR 延迟诊断，定位系统卡顿和掉帧的驱动源","exeNames":["LatencyMon.exe"],"probePaths":[],"wingetId":"Resplendence.LatencyMon","wingetSource":"winget","url":"https://www.resplendence.com/latencymon","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"boosterx","name":"BoosterX","category":"系统优化","description":"服务/进程/电源/计时器/注册表一键优化，带还原点","exeNames":["BoosterX.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://boosterx.org/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"islc","name":"ISLC","category":"系统优化","description":"自动清理 Standby List，改善 1% Low 帧","exeNames":["ISLC.exe"],"probePaths":["%ProgramFiles%\\ISLC\\ISLC.exe"],"wingetId":"Wagnardsoft.ISLC","wingetSource":"winget","url":"https://www.wagnardsoft.com/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"optimizer","name":"Optimizer","category":"系统优化","description":"系统精简、隐私与服务调整","exeNames":["Optimizer.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://github.com/hellzerg/optimizer/releases","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"wintoys","name":"Wintoys","category":"系统优化","description":"Windows 11 设置简化与去膨胀（商店应用）","exeNames":[],"probePaths":[],"wingetId":"9P8LTPGCBZXD","wingetSource":"msstore","url":"https://apps.microsoft.com/detail/9p8ltpgcbzxd","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"win11debloat","name":"Win11Debloat","category":"系统优化","description":"PowerShell 去膨胀脚本；解压后可用「指定路径」指向脚本","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://github.com/Raphire/Win11Debloat","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"shutup10","name":"O&O ShutUp10++","category":"系统优化","description":"隐私、遥测与更新策略开关","exeNames":["OOSU10.exe"],"probePaths":[],"wingetId":"OO-Software.ShutUp10","wingetSource":"winget","url":"https://www.oo-software.com/en/shutup10","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"dismplusplus","name":"Dism++","category":"系统优化","description":"系统组件、启动项、更新清理","exeNames":["Dism++x64.exe","Dism++x86.exe"],"probePaths":[],"wingetId":"ChuyuTeam.DISM++","wingetSource":"winget","url":"https://github.com/Chuyu-Team/Dism-Multi-language/releases","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"ntlite","name":"NTLite","category":"系统优化","description":"定制系统镜像、集成驱动","exeNames":["NTLite.exe"],"probePaths":["%ProgramFiles%\\NTLite\\NTLite.exe"],"wingetId":"Nlitesoft.NTLite","wingetSource":"winget","url":"https://www.ntlite.com/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"autoruns","name":"Autoruns","category":"系统优化","description":"查看并管理全部开机自启项","exeNames":["Autoruns64.exe","Autoruns.exe"],"probePaths":[],"wingetId":"Microsoft.Sysinternals.Autoruns","wingetSource":"winget","url":"https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"processlasso","name":"Process Lasso","category":"系统优化","description":"CPU 调度、进程优先级、核心停泊控制","exeNames":["ProcessLasso.exe"],"probePaths":["%ProgramFiles%\\Process Lasso\\ProcessLasso.exe"],"wingetId":"BitSum.ProcessLasso","wingetSource":"winget","url":"https://bitsum.com/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"parkcontrol","name":"ParkControl","category":"系统优化","description":"核心停泊与电源状态快速调整","exeNames":["ParkControl.exe"],"probePaths":["%ProgramFiles%\\ParkControl\\ParkControl.exe"],"wingetId":"BitSum.ParkControl","wingetSource":"winget","url":"https://bitsum.com/parkcontrol/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"quickcpu","name":"QuickCPU","category":"系统优化","description":"核心状态、电源与频率调节","exeNames":["QuickCPU.exe"],"probePaths":["%ProgramFiles%\\Quick CPU\\QuickCPU.exe"],"wingetId":"CoderBag.QuickCPUx64","wingetSource":"winget","url":"https://coderbag.com/product/quickcpu","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"regshot","name":"regshot","category":"系统优化","description":"注册表快照对比，验证优化改了哪些键值","exeNames":["regshot.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://sourceforge.net/projects/regshot/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"ddu","name":"DDU","category":"驱动管理","description":"Display Driver Uninstaller：显卡驱动彻底卸载，解决残留冲突","exeNames":["Display Driver Uninstaller.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://www.wagnardsoft.com/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"nvcleanstall","name":"NVCleanstall","category":"驱动管理","description":"定制安装 NVIDIA 驱动，剔除多余组件","exeNames":["NVCleanstall.exe"],"probePaths":[],"wingetId":"TechPowerUp.NVCleanstall","wingetSource":"winget","url":"https://www.techpowerup.com/download/techpowerup-nvcleanstall/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"amdcleanup","name":"AMD Cleanup Utility","category":"驱动管理","description":"AMD 驱动彻底清理","exeNames":["AMDSoftwareCleanup.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://www.amd.com/en/support/kb/faq/gpu-601","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"sdi","name":"Snappy Driver Installer","category":"驱动管理","description":"离线驱动批量安装；下载来源需自行核验","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://sdi-tool.org/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"pingplotter","name":"PingPlotter","category":"网络诊断","description":"连续延迟/抖动/丢包与路由跳点分析","exeNames":["PingPlotter.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://www.pingplotter.com/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"winmtr","name":"WinMTR","category":"网络诊断","description":"逐跳丢包与延迟视图","exeNames":["WinMTR.exe","WinMTR64.exe"],"probePaths":[],"wingetId":"leeter.WinMTR","wingetSource":"winget","url":"https://sourceforge.net/projects/winmtr/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"iperf3","name":"iperf3","category":"网络诊断","description":"局域网吞吐与稳定性测试","exeNames":["iperf3.exe"],"probePaths":[],"wingetId":"ar51an.iPerf3","wingetSource":"winget","url":"https://iperf.fr/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"wireshark","name":"Wireshark","category":"网络诊断","description":"抓包分析丢包、重传、异常流量","exeNames":["Wireshark.exe"],"probePaths":["%ProgramFiles%\\Wireshark\\Wireshark.exe"],"wingetId":"WiresharkFoundation.Wireshark","wingetSource":"winget","url":"https://www.wireshark.org/download.html","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"tcpo","name":"TCP Optimizer","category":"网络诊断","description":"TCP/IP 参数一键调优","exeNames":["TCPOptimizer.exe"],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://www.speedguide.net/downloads.php","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"dnsjumper","name":"DNS Jumper","category":"网络诊断","description":"DNS 选择与测速","exeNames":["DnsJumper.exe"],"probePaths":[],"wingetId":"sordum.DnsJumper","wingetSource":"winget","url":"https://www.sordum.org/7952/dns-jumper-v2-2/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"sunlogin","name":"向日葵","category":"远程协作","description":"国产远程控制，常用作远程调机通道","exeNames":["SunloginClient.exe"],"probePaths":["%ProgramFiles%\\Oray\\SunLogin\\SunloginClient\\SunloginClient.exe","%ProgramFiles(x86)%\\Oray\\SunLogin\\SunloginClient\\SunloginClient.exe"],"wingetId":"","wingetSource":"winget","url":"https://sunlogin.oray.com/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"todesk","name":"ToDesk","category":"远程协作","description":"国产远程控制","exeNames":["ToDesk.exe"],"probePaths":["%ProgramFiles%\\ToDesk\\ToDesk.exe","%ProgramFiles(x86)%\\ToDesk\\ToDesk.exe"],"wingetId":"Youqu.ToDesk","wingetSource":"winget","url":"https://www.todesk.com/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"anydesk","name":"AnyDesk","category":"远程协作","description":"远程控制备用通道","exeNames":["AnyDesk.exe"],"probePaths":["%ProgramFiles(x86)%\\AnyDesk\\AnyDesk.exe","%ProgramFiles%\\AnyDesk\\AnyDesk.exe"],"wingetId":"AnyDesk.AnyDesk","wingetSource":"winget","url":"https://anydesk.com/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"rustdesk","name":"RustDesk","category":"远程协作","description":"开源远程桌面","exeNames":["rustdesk.exe"],"probePaths":["%ProgramFiles%\\RustDesk\\rustdesk.exe"],"wingetId":"","wingetSource":"winget","url":"https://rustdesk.com/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"parsec","name":"Parsec","category":"远程协作","description":"低延迟远程画面，适合客户旁观验证","exeNames":["parsecd.exe"],"probePaths":["%ProgramFiles%\\Parsec\\parsecd.exe","%LocalAppData%\\Programs\\Parsec\\parsecd.exe"],"wingetId":"","wingetSource":"winget","url":"https://parsec.app/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"moonlight","name":"Moonlight","category":"远程协作","description":"Sunshine 串流客户端","exeNames":["Moonlight.exe"],"probePaths":["%ProgramFiles%\\Moonlight\\Moonlight.exe"],"wingetId":"","wingetSource":"winget","url":"https://moonlight-stream.org/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"restorepoint","name":"创建系统还原点","category":"备份还原","description":"调机前先创建 Windows 系统还原点（会弹出管理员授权窗口）","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"special","command":"restorepoint","args":""},{"id":"aomei","name":"AOMEI Backupper","category":"备份还原","description":"整盘镜像备份与还原","exeNames":["Backupper.exe"],"probePaths":["%ProgramFiles%\\AOMEI Backupper\\Backupper.exe","%ProgramFiles(x86)%\\AOMEI Backupper\\Backupper.exe"],"wingetId":"AOMEI.Backupper.Standard","wingetSource":"winget","url":"https://www.ubackup.com/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"macrium","name":"Macrium Reflect","category":"备份还原","description":"整盘镜像备份与还原","exeNames":["Reflect.exe"],"probePaths":["%ProgramFiles%\\Macrium\\Reflect\\Reflect.exe"],"wingetId":"","wingetSource":"winget","url":"https://www.macrium.com/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"ventoy","name":"Ventoy","category":"备份还原","description":"启动 U 盘制作，装系统/救砖用","exeNames":["Ventoy2Disk.exe"],"probePaths":["%ProgramFiles%\\Ventoy\\Ventoy2Disk.exe"],"wingetId":"Ventoy.Ventoy","wingetSource":"winget","url":"https://www.ventoy.net/","needsAdmin":true,"kind":"tool","command":"","args":""},{"id":"rufus","name":"Rufus","category":"备份还原","description":"启动 U 盘制作","exeNames":["rufus.exe","rufus-4.16.exe"],"probePaths":[],"wingetId":"Rufus.Rufus","wingetSource":"winget","url":"https://rufus.ie/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"wepe","name":"微PE工具箱","category":"备份还原","description":"启动 U 盘与救援环境","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"https://www.wepe.com.cn/","needsAdmin":false,"kind":"tool","command":"","args":""},{"id":"taskmgr","name":"任务管理器","category":"系统面板","description":"进程、性能、启动项总览","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"taskmgr.exe","args":""},{"id":"resmon","name":"资源监视器","category":"系统面板","description":"CPU/内存/磁盘/网络细分占用","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"resmon.exe","args":""},{"id":"devmgmt","name":"设备管理器","category":"系统面板","description":"驱动与硬件设备状态","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"devmgmt.msc","args":""},{"id":"services","name":"服务","category":"系统面板","description":"Windows 服务管理","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"services.msc","args":""},{"id":"powercfg","name":"电源选项","category":"系统面板","description":"电源计划切换","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"powercfg.cpl","args":""},{"id":"sysdm","name":"系统属性 / 系统保护","category":"系统面板","description":"查看与开启系统保护、设置还原点","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":true,"kind":"panel","command":"sysdm.cpl","args":""},{"id":"perfoptions","name":"性能选项（视觉效果）","category":"系统面板","description":"虚拟内存与视觉效果设置","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"SystemPropertiesPerformance.exe","args":""},{"id":"eventvwr","name":"事件查看器","category":"系统面板","description":"系统日志、报错与崩溃记录","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"eventvwr.msc","args":""},{"id":"regedit","name":"注册表编辑器","category":"系统面板","description":"手工修改注册表参数","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":true,"kind":"panel","command":"regedit.exe","args":""},{"id":"msconfig","name":"系统配置","category":"系统面板","description":"启动方式、服务、引导选项","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":true,"kind":"panel","command":"msconfig.exe","args":""},{"id":"startupfolder","name":"启动文件夹","category":"系统面板","description":"用户启动文件夹内容","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"explorer.exe","args":"shell:startup"},{"id":"ncpa","name":"网络连接","category":"系统面板","description":"网卡状态与适配器设置","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"ncpa.cpl","args":""},{"id":"msinfo","name":"系统信息","category":"系统面板","description":"完整的软硬件环境清单","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"msinfo32.exe","args":""},{"id":"perfmon","name":"性能监视器","category":"系统面板","description":"长时间性能计数器记录","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"perfmon.msc","args":""},{"id":"taskschd","name":"任务计划程序","category":"系统面板","description":"计划任务与自启计划","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"taskschd.msc","args":""},{"id":"dfrgui","name":"优化驱动器","category":"系统面板","description":"TRIM / 碎片整理状态","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":true,"kind":"panel","command":"dfrgui.exe","args":""},{"id":"cleanmgr","name":"磁盘清理","category":"系统面板","description":"清理系统盘垃圾","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"cleanmgr.exe","args":""},{"id":"optionalfeatures","name":"Windows 功能","category":"系统面板","description":"启用或关闭系统功能","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":true,"kind":"panel","command":"optionalfeatures.exe","args":""},{"id":"appwiz","name":"程序和功能","category":"系统面板","description":"已安装软件与卸载","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"appwiz.cpl","args":""},{"id":"windowsupdate","name":"Windows 更新","category":"系统面板","description":"更新检查与暂停","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"explorer.exe","args":"ms-settings:windowsupdate"},{"id":"about","name":"关于系统","category":"系统面板","description":"系统版本与设备信息","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"explorer.exe","args":"ms-settings:about"},{"id":"compmgmt","name":"计算机管理","category":"系统面板","description":"设备、磁盘、服务、事件合集","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"compmgmt.msc","args":""},{"id":"dxdiag","name":"DirectX 诊断","category":"系统面板","description":"DirectX 组件与显示设备检查","exeNames":[],"probePaths":[],"wingetId":"","wingetSource":"winget","url":"","needsAdmin":false,"kind":"panel","command":"dxdiag.exe","args":""}]
+[
+  {
+    "id": "hwinfo",
+    "name": "HWiNFO64",
+    "category": "硬件监控",
+    "description": "温度、电压、频率、功耗实时监控与日志记录，调机全程开着看数据",
+    "exeNames": [
+      "HWiNFO64.exe",
+      "HWiNFO32.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\HWiNFO64\\HWiNFO64.exe",
+      "%ProgramFiles(x86)%\\HWiNFO64\\HWiNFO64.exe"
+    ],
+    "wingetId": "REALiX.HWiNFO",
+    "wingetSource": "winget",
+    "url": "https://www.hwinfo.com/download/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "cpuz",
+    "name": "CPU-Z",
+    "category": "硬件监控",
+    "description": "CPU 型号、频率、电压、内存频率/时序速查",
+    "exeNames": [
+      "cpuz.exe",
+      "cpuz_x64.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\CPUID\\CPU-Z\\cpuz.exe",
+      "%ProgramFiles(x86)%\\CPUID\\CPU-Z\\cpuz.exe"
+    ],
+    "wingetId": "CPUID.CPU-Z",
+    "wingetSource": "winget",
+    "url": "https://www.cpuid.com/softwares/cpu-z.html",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "gpuz",
+    "name": "GPU-Z",
+    "category": "硬件监控",
+    "description": "显卡型号、BIOS、温度和 PCIe 链路信息",
+    "exeNames": [
+      "GPU-Z.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\TechPowerUp GPU-Z\\GPU-Z.exe",
+      "%ProgramFiles(x86)%\\TechPowerUp GPU-Z\\GPU-Z.exe"
+    ],
+    "wingetId": "TechPowerUp.GPU-Z",
+    "wingetSource": "winget",
+    "url": "https://www.techpowerup.com/gpuz/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "aida64",
+    "name": "AIDA64 Extreme",
+    "category": "硬件监控",
+    "description": "硬件信息 + 内存/缓存延迟与带宽基准，判断内存调优是否生效",
+    "exeNames": [
+      "aida64.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\AIDA64 Extreme\\aida64.exe",
+      "%ProgramFiles(x86)%\\AIDA64 Extreme\\aida64.exe",
+      "%ProgramFiles%\\Lavalys\\Everest\\aida64.exe"
+    ],
+    "wingetId": "FinalWire.AIDA64.Extreme",
+    "wingetSource": "winget",
+    "url": "https://www.aida64.com/downloads",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "hwmonitor",
+    "name": "HWMonitor",
+    "category": "硬件监控",
+    "description": "轻量温度与电压监控",
+    "exeNames": [
+      "HWMonitor.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\CPUID\\HWMonitor\\HWMonitor.exe",
+      "%ProgramFiles(x86)%\\CPUID\\HWMonitor\\HWMonitor.exe"
+    ],
+    "wingetId": "CPUID.HWMonitor",
+    "wingetSource": "winget",
+    "url": "https://www.cpuid.com/softwares/hwmonitor.html",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "zentimings",
+    "name": "ZenTimings",
+    "category": "硬件监控",
+    "description": "AMD 平台内存时序、FCLK/UCLK、电压一览，调内存必备",
+    "exeNames": [
+      "ZenTimings.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://zentimings.protonrom.com/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "tbtool",
+    "name": "图吧工具箱",
+    "category": "硬件监控",
+    "description": "集成硬件检测与烤机工具的同类工具箱，可作为补充",
+    "exeNames": [
+      "图吧工具箱.exe",
+      "TBTool.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://www.tbtool.cn/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "crystaldiskinfo",
+    "name": "CrystalDiskInfo",
+    "category": "硬件监控",
+    "description": "硬盘健康状态、温度、SMART，先排除硬件问题",
+    "exeNames": [
+      "DiskInfo64.exe",
+      "DiskInfoA64.exe",
+      "DiskInfo.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\CrystalDiskInfo\\DiskInfo64.exe",
+      "%ProgramFiles(x86)%\\CrystalDiskInfo\\DiskInfo64.exe"
+    ],
+    "wingetId": "CrystalDewWorld.CrystalDiskInfo",
+    "wingetSource": "winget",
+    "url": "https://crystalmark.info/en/software/crystaldiskinfo/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "crystaldiskmark",
+    "name": "CrystalDiskMark",
+    "category": "硬件监控",
+    "description": "硬盘读写性能基准",
+    "exeNames": [
+      "DiskMark64.exe",
+      "DiskMarkA64.exe",
+      "DiskMark.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\CrystalDiskMark\\DiskMark64.exe",
+      "%ProgramFiles(x86)%\\CrystalDiskMark\\DiskMark64.exe"
+    ],
+    "wingetId": "CrystalDewWorld.CrystalDiskMark",
+    "wingetSource": "winget",
+    "url": "https://crystalmark.info/en/software/crystaldiskmark/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "ryzenmaster",
+    "name": "AMD Ryzen Master",
+    "category": "超频调压",
+    "description": "PBO、Curve Optimizer、内存参数与传感器（系统内直接调）",
+    "exeNames": [
+      "AMD Ryzen Master.exe",
+      "RyzenMaster.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\AMD\\RyzenMaster\\bin\\AMD Ryzen Master.exe"
+    ],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://www.amd.com/en/products/software/ryzen-master.html",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "xtu",
+    "name": "Intel XTU",
+    "category": "超频调压",
+    "description": "Intel 平台超频、降压、功耗墙调节",
+    "exeNames": [
+      "XTU.exe",
+      "Intel(R) Extreme Tuning Utility.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\Intel\\Intel(R) Extreme Tuning Utility\\Client\\XTU.exe"
+    ],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://www.intel.com/content/www/us/en/download/17881/intel-extreme-tuning-utility-intel-xtu.html",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "afterburner",
+    "name": "MSI Afterburner",
+    "category": "超频调压",
+    "description": "显卡核心/显存超频、电压曲线、风扇曲线、功耗温度上限",
+    "exeNames": [
+      "MSIAfterburner.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles(x86)%\\MSI Afterburner\\MSIAfterburner.exe",
+      "%ProgramFiles%\\MSI Afterburner\\MSIAfterburner.exe"
+    ],
+    "wingetId": "Guru3D.Afterburner",
+    "wingetSource": "winget",
+    "url": "https://www.msi.com/Landing/afterburner/graphics-cards",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "throttlestop",
+    "name": "ThrottleStop",
+    "category": "超频调压",
+    "description": "Intel 笔记本降压、功耗墙解锁、睿频控制",
+    "exeNames": [
+      "ThrottleStop.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "TechPowerUp.ThrottleStop",
+    "wingetSource": "winget",
+    "url": "https://www.techpowerup.com/download/techpowerup-throttlestop/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "nvpi",
+    "name": "NVIDIA Profile Inspector",
+    "category": "超频调压",
+    "description": "比显卡控制面板更细的驱动参数：预渲染帧数、低延迟模式底层开关",
+    "exeNames": [
+      "nvidiaProfileInspector.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://github.com/Orbmu2k/nvidiaProfileInspector/releases",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "dramcalc",
+    "name": "1usmus DRAM Calculator",
+    "category": "超频调压",
+    "description": "内存频率/时序方案计算参考（老平台更常用）",
+    "exeNames": [
+      "DRAM Calculator for Ryzen.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://www.techpowerup.com/download/ryzen-dram-calculator/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "occt",
+    "name": "OCCT",
+    "category": "压测验证",
+    "description": "一站式 CPU/内存/显卡/电源压力测试并自动抓错，交付前必跑",
+    "exeNames": [
+      "OCCT.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\OCCT\\OCCT.exe",
+      "%ProgramFiles(x86)%\\OCCT\\OCCT.exe",
+      "%LocalAppData%\\Programs\\OCCT\\OCCT.exe"
+    ],
+    "wingetId": "OCBase.OCCT.Personal",
+    "wingetSource": "winget",
+    "url": "https://www.ocbase.com/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "tm5",
+    "name": "TestMem5 (TM5)",
+    "category": "压测验证",
+    "description": "内存超频快速抓错，配合 anta777 配置使用",
+    "exeNames": [
+      "TM5.exe",
+      "TestMem5.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://www.overclock.net/threads/testmem5.1716955/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "karhu",
+    "name": "Karhu RAM Test",
+    "category": "压测验证",
+    "description": "内存长测工具（付费），抓错效率高",
+    "exeNames": [
+      "Karhu RAM Test.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://www.karhusoftware.com/ramtest",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "memtest86",
+    "name": "MemTest86",
+    "category": "压测验证",
+    "description": "可引导内存检测，测裸机内存",
+    "exeNames": [
+      "MemTest86.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://www.memtest86.com/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "prime95",
+    "name": "Prime95",
+    "category": "压测验证",
+    "description": "CPU 极限发热与稳定性（Small FFT / Blend）",
+    "exeNames": [
+      "prime95.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\Prime95\\prime95.exe",
+      "%ProgramFiles(x86)%\\Prime95\\prime95.exe"
+    ],
+    "wingetId": "mersenne.prime95",
+    "wingetSource": "winget",
+    "url": "https://www.mersenne.org/download/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "ycruncher",
+    "name": "y-cruncher",
+    "category": "压测验证",
+    "description": "CPU 与内存控制器压力测试，超频验证常用",
+    "exeNames": [
+      "y-cruncher.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "http://www.numberworld.org/y-cruncher/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "cinebench",
+    "name": "Cinebench",
+    "category": "压测验证",
+    "description": "CPU 性能基准与温度墙验证",
+    "exeNames": [
+      "Cinebench.exe",
+      "Cinebench R23.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\Maxon Cinebench R23\\Cinebench.exe"
+    ],
+    "wingetId": "Maxon.CinebenchR23",
+    "wingetSource": "winget",
+    "url": "https://www.maxon.net/en/downloads/cinebench-downloads",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "corecycler",
+    "name": "CoreCycler",
+    "category": "压测验证",
+    "description": "逐核心测 PBO 负压/降压稳定性；脚本型工具，解压后可用「指定路径」指向入口",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://github.com/sp00n/CoreCycler",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "threedmark",
+    "name": "3DMark",
+    "category": "压测验证",
+    "description": "显卡基准测试与稳定性循环（Steam 或独立版）",
+    "exeNames": [
+      "3DMark.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://www.3dmark.com/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "furmark",
+    "name": "FurMark",
+    "category": "压测验证",
+    "description": "显卡烤机，看散热与功耗墙表现",
+    "exeNames": [
+      "FurMark.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\Geeks3D\\FurMark\\FurMark.exe"
+    ],
+    "wingetId": "Geeks3D.FurMark.2",
+    "wingetSource": "winget",
+    "url": "https://geeks3d.com/furmark/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "heaven",
+    "name": "Unigine Heaven",
+    "category": "压测验证",
+    "description": "显卡图形基准与稳定性循环",
+    "exeNames": [
+      "Heaven.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://benchmark.unigine.com/heaven",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "bluescreenview",
+    "name": "BlueScreenView",
+    "category": "压测验证",
+    "description": "读取蓝屏 dump，定位是哪个驱动/模块出错",
+    "exeNames": [
+      "BlueScreenView.exe",
+      "BlueScreenViewx64.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "NirSoft.BlueScreenView",
+    "wingetSource": "winget",
+    "url": "https://www.nirsoft.net/utils/blue_screen_view.html",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "whocrashed",
+    "name": "WhoCrashed",
+    "category": "压测验证",
+    "description": "蓝屏崩溃原因分析",
+    "exeNames": [
+      "WhoCrashed.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://www.resplendence.com/whocrashed",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "capframex",
+    "name": "CapFrameX",
+    "category": "帧率延迟",
+    "description": "帧时间采集与分析：平均帧、1% Low、帧时间曲线",
+    "exeNames": [
+      "CapFrameX.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\CapFrameX\\CapFrameX.exe"
+    ],
+    "wingetId": "CXWorld.CapFrameX",
+    "wingetSource": "winget",
+    "url": "https://www.capframex.com/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "presentmon",
+    "name": "PresentMon",
+    "category": "帧率延迟",
+    "description": "底层帧呈现与延迟数据采集（命令行/GUI）",
+    "exeNames": [
+      "PresentMon.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "Intel.PresentMon",
+    "wingetSource": "winget",
+    "url": "https://github.com/GameTechDev/PresentMon/releases",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "frameview",
+    "name": "NVIDIA FrameView",
+    "category": "帧率延迟",
+    "description": "N 卡帧率、帧时间、功耗统计",
+    "exeNames": [
+      "FrameView.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "Nvidia.FrameView",
+    "wingetSource": "winget",
+    "url": "https://www.nvidia.com/en-us/geforce/technologies/frameview/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "rtss",
+    "name": "RTSS (RivaTuner)",
+    "category": "帧率延迟",
+    "description": "帧率上限、帧时间图叠加（一般随 Afterburner 安装）",
+    "exeNames": [
+      "RTSS.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles(x86)%\\RivaTuner Statistics Server\\RTSS.exe",
+      "%ProgramFiles%\\RivaTuner Statistics Server\\RTSS.exe"
+    ],
+    "wingetId": "Guru3D.RTSS",
+    "wingetSource": "winget",
+    "url": "https://www.guru3d.com/download/rtss-riva-tuner-statistics-server-download/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "latencymon",
+    "name": "LatencyMon",
+    "category": "帧率延迟",
+    "description": "DPC/ISR 延迟诊断，定位系统卡顿和掉帧的驱动源",
+    "exeNames": [
+      "LatencyMon.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "Resplendence.LatencyMon",
+    "wingetSource": "winget",
+    "url": "https://www.resplendence.com/latencymon",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "boosterx",
+    "name": "BoosterX",
+    "category": "系统优化",
+    "description": "服务/进程/电源/计时器/注册表一键优化，带还原点",
+    "exeNames": [
+      "BoosterX.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://boosterx.org/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "islc",
+    "name": "ISLC",
+    "category": "系统优化",
+    "description": "自动清理 Standby List，改善 1% Low 帧",
+    "exeNames": [
+      "ISLC.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\ISLC\\ISLC.exe"
+    ],
+    "wingetId": "Wagnardsoft.ISLC",
+    "wingetSource": "winget",
+    "url": "https://www.wagnardsoft.com/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "optimizer",
+    "name": "Optimizer",
+    "category": "系统优化",
+    "description": "系统精简、隐私与服务调整",
+    "exeNames": [
+      "Optimizer.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://github.com/hellzerg/optimizer/releases",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "wintoys",
+    "name": "Wintoys",
+    "category": "系统优化",
+    "description": "Windows 11 设置简化与去膨胀（商店应用）",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "9P8LTPGCBZXD",
+    "wingetSource": "msstore",
+    "url": "https://apps.microsoft.com/detail/9p8ltpgcbzxd",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "win11debloat",
+    "name": "Win11Debloat",
+    "category": "系统优化",
+    "description": "PowerShell 去膨胀脚本；解压后可用「指定路径」指向脚本",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://github.com/Raphire/Win11Debloat",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "shutup10",
+    "name": "O&O ShutUp10++",
+    "category": "系统优化",
+    "description": "隐私、遥测与更新策略开关",
+    "exeNames": [
+      "OOSU10.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "OO-Software.ShutUp10",
+    "wingetSource": "winget",
+    "url": "https://www.oo-software.com/en/shutup10",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "dismplusplus",
+    "name": "Dism++",
+    "category": "系统优化",
+    "description": "系统组件、启动项、更新清理",
+    "exeNames": [
+      "Dism++x64.exe",
+      "Dism++x86.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "ChuyuTeam.DISM++",
+    "wingetSource": "winget",
+    "url": "https://github.com/Chuyu-Team/Dism-Multi-language/releases",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "ntlite",
+    "name": "NTLite",
+    "category": "系统优化",
+    "description": "定制系统镜像、集成驱动",
+    "exeNames": [
+      "NTLite.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\NTLite\\NTLite.exe"
+    ],
+    "wingetId": "Nlitesoft.NTLite",
+    "wingetSource": "winget",
+    "url": "https://www.ntlite.com/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "autoruns",
+    "name": "Autoruns",
+    "category": "系统优化",
+    "description": "查看并管理全部开机自启项",
+    "exeNames": [
+      "Autoruns64.exe",
+      "Autoruns.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "Microsoft.Sysinternals.Autoruns",
+    "wingetSource": "winget",
+    "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "processlasso",
+    "name": "Process Lasso",
+    "category": "系统优化",
+    "description": "CPU 调度、进程优先级、核心停泊控制",
+    "exeNames": [
+      "ProcessLasso.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\Process Lasso\\ProcessLasso.exe"
+    ],
+    "wingetId": "BitSum.ProcessLasso",
+    "wingetSource": "winget",
+    "url": "https://bitsum.com/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "parkcontrol",
+    "name": "ParkControl",
+    "category": "系统优化",
+    "description": "核心停泊与电源状态快速调整",
+    "exeNames": [
+      "ParkControl.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\ParkControl\\ParkControl.exe"
+    ],
+    "wingetId": "BitSum.ParkControl",
+    "wingetSource": "winget",
+    "url": "https://bitsum.com/parkcontrol/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "quickcpu",
+    "name": "QuickCPU",
+    "category": "系统优化",
+    "description": "核心状态、电源与频率调节",
+    "exeNames": [
+      "QuickCPU.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\Quick CPU\\QuickCPU.exe"
+    ],
+    "wingetId": "CoderBag.QuickCPUx64",
+    "wingetSource": "winget",
+    "url": "https://coderbag.com/product/quickcpu",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "regshot",
+    "name": "regshot",
+    "category": "系统优化",
+    "description": "注册表快照对比，验证优化改了哪些键值",
+    "exeNames": [
+      "regshot.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://sourceforge.net/projects/regshot/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "ddu",
+    "name": "DDU",
+    "category": "驱动管理",
+    "description": "Display Driver Uninstaller：显卡驱动彻底卸载，解决残留冲突",
+    "exeNames": [
+      "Display Driver Uninstaller.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://www.wagnardsoft.com/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "nvcleanstall",
+    "name": "NVCleanstall",
+    "category": "驱动管理",
+    "description": "定制安装 NVIDIA 驱动，剔除多余组件",
+    "exeNames": [
+      "NVCleanstall.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "TechPowerUp.NVCleanstall",
+    "wingetSource": "winget",
+    "url": "https://www.techpowerup.com/download/techpowerup-nvcleanstall/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "amdcleanup",
+    "name": "AMD Cleanup Utility",
+    "category": "驱动管理",
+    "description": "AMD 驱动彻底清理",
+    "exeNames": [
+      "AMDSoftwareCleanup.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://www.amd.com/en/support/kb/faq/gpu-601",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "sdi",
+    "name": "Snappy Driver Installer",
+    "category": "驱动管理",
+    "description": "离线驱动批量安装；下载来源需自行核验",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://sdi-tool.org/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "pingplotter",
+    "name": "PingPlotter",
+    "category": "网络诊断",
+    "description": "连续延迟/抖动/丢包与路由跳点分析",
+    "exeNames": [
+      "PingPlotter.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://www.pingplotter.com/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "winmtr",
+    "name": "WinMTR",
+    "category": "网络诊断",
+    "description": "逐跳丢包与延迟视图",
+    "exeNames": [
+      "WinMTR.exe",
+      "WinMTR64.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "leeter.WinMTR",
+    "wingetSource": "winget",
+    "url": "https://sourceforge.net/projects/winmtr/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "iperf3",
+    "name": "iperf3",
+    "category": "网络诊断",
+    "description": "局域网吞吐与稳定性测试",
+    "exeNames": [
+      "iperf3.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "ar51an.iPerf3",
+    "wingetSource": "winget",
+    "url": "https://iperf.fr/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "wireshark",
+    "name": "Wireshark",
+    "category": "网络诊断",
+    "description": "抓包分析丢包、重传、异常流量",
+    "exeNames": [
+      "Wireshark.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\Wireshark\\Wireshark.exe"
+    ],
+    "wingetId": "WiresharkFoundation.Wireshark",
+    "wingetSource": "winget",
+    "url": "https://www.wireshark.org/download.html",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "tcpo",
+    "name": "TCP Optimizer",
+    "category": "网络诊断",
+    "description": "TCP/IP 参数一键调优",
+    "exeNames": [
+      "TCPOptimizer.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://www.speedguide.net/downloads.php",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "dnsjumper",
+    "name": "DNS Jumper",
+    "category": "网络诊断",
+    "description": "DNS 选择与测速",
+    "exeNames": [
+      "DnsJumper.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "sordum.DnsJumper",
+    "wingetSource": "winget",
+    "url": "https://www.sordum.org/7952/dns-jumper-v2-2/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "sunlogin",
+    "name": "向日葵",
+    "category": "远程协作",
+    "description": "国产远程控制，常用作远程调机通道",
+    "exeNames": [
+      "SunloginClient.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\Oray\\SunLogin\\SunloginClient\\SunloginClient.exe",
+      "%ProgramFiles(x86)%\\Oray\\SunLogin\\SunloginClient\\SunloginClient.exe"
+    ],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://sunlogin.oray.com/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "todesk",
+    "name": "ToDesk",
+    "category": "远程协作",
+    "description": "国产远程控制",
+    "exeNames": [
+      "ToDesk.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\ToDesk\\ToDesk.exe",
+      "%ProgramFiles(x86)%\\ToDesk\\ToDesk.exe"
+    ],
+    "wingetId": "Youqu.ToDesk",
+    "wingetSource": "winget",
+    "url": "https://www.todesk.com/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "anydesk",
+    "name": "AnyDesk",
+    "category": "远程协作",
+    "description": "远程控制备用通道",
+    "exeNames": [
+      "AnyDesk.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles(x86)%\\AnyDesk\\AnyDesk.exe",
+      "%ProgramFiles%\\AnyDesk\\AnyDesk.exe"
+    ],
+    "wingetId": "AnyDesk.AnyDesk",
+    "wingetSource": "winget",
+    "url": "https://anydesk.com/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "rustdesk",
+    "name": "RustDesk",
+    "category": "远程协作",
+    "description": "开源远程桌面",
+    "exeNames": [
+      "rustdesk.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\RustDesk\\rustdesk.exe"
+    ],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://rustdesk.com/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "parsec",
+    "name": "Parsec",
+    "category": "远程协作",
+    "description": "低延迟远程画面，适合客户旁观验证",
+    "exeNames": [
+      "parsecd.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\Parsec\\parsecd.exe",
+      "%LocalAppData%\\Programs\\Parsec\\parsecd.exe"
+    ],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://parsec.app/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "moonlight",
+    "name": "Moonlight",
+    "category": "远程协作",
+    "description": "Sunshine 串流客户端",
+    "exeNames": [
+      "Moonlight.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\Moonlight\\Moonlight.exe"
+    ],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://moonlight-stream.org/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "restorepoint",
+    "name": "创建系统还原点",
+    "category": "备份还原",
+    "description": "调机前先创建 Windows 系统还原点（会弹出管理员授权窗口）",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "special",
+    "command": "restorepoint",
+    "args": ""
+  },
+  {
+    "id": "aomei",
+    "name": "AOMEI Backupper",
+    "category": "备份还原",
+    "description": "整盘镜像备份与还原",
+    "exeNames": [
+      "Backupper.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\AOMEI Backupper\\Backupper.exe",
+      "%ProgramFiles(x86)%\\AOMEI Backupper\\Backupper.exe"
+    ],
+    "wingetId": "AOMEI.Backupper.Standard",
+    "wingetSource": "winget",
+    "url": "https://www.ubackup.com/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "macrium",
+    "name": "Macrium Reflect",
+    "category": "备份还原",
+    "description": "整盘镜像备份与还原",
+    "exeNames": [
+      "Reflect.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\Macrium\\Reflect\\Reflect.exe"
+    ],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://www.macrium.com/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "ventoy",
+    "name": "Ventoy",
+    "category": "备份还原",
+    "description": "启动 U 盘制作，装系统/救砖用",
+    "exeNames": [
+      "Ventoy2Disk.exe"
+    ],
+    "probePaths": [
+      "%ProgramFiles%\\Ventoy\\Ventoy2Disk.exe"
+    ],
+    "wingetId": "Ventoy.Ventoy",
+    "wingetSource": "winget",
+    "url": "https://www.ventoy.net/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "rufus",
+    "name": "Rufus",
+    "category": "备份还原",
+    "description": "启动 U 盘制作",
+    "exeNames": [
+      "rufus.exe",
+      "rufus-4.16.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "Rufus.Rufus",
+    "wingetSource": "winget",
+    "url": "https://rufus.ie/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "wepe",
+    "name": "微PE工具箱",
+    "category": "备份还原",
+    "description": "启动 U 盘与救援环境",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "https://www.wepe.com.cn/",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "taskmgr",
+    "name": "任务管理器",
+    "category": "系统面板",
+    "description": "进程、性能、启动项总览",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "taskmgr.exe",
+    "args": ""
+  },
+  {
+    "id": "resmon",
+    "name": "资源监视器",
+    "category": "系统面板",
+    "description": "CPU/内存/磁盘/网络细分占用",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "resmon.exe",
+    "args": ""
+  },
+  {
+    "id": "devmgmt",
+    "name": "设备管理器",
+    "category": "系统面板",
+    "description": "驱动与硬件设备状态",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "devmgmt.msc",
+    "args": ""
+  },
+  {
+    "id": "services",
+    "name": "服务",
+    "category": "系统面板",
+    "description": "Windows 服务管理",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "services.msc",
+    "args": ""
+  },
+  {
+    "id": "powercfg",
+    "name": "电源选项",
+    "category": "系统面板",
+    "description": "电源计划切换",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "powercfg.cpl",
+    "args": ""
+  },
+  {
+    "id": "sysdm",
+    "name": "系统属性 / 系统保护",
+    "category": "系统面板",
+    "description": "查看与开启系统保护、设置还原点",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": true,
+    "kind": "panel",
+    "command": "sysdm.cpl",
+    "args": ""
+  },
+  {
+    "id": "perfoptions",
+    "name": "性能选项（视觉效果）",
+    "category": "系统面板",
+    "description": "虚拟内存与视觉效果设置",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "SystemPropertiesPerformance.exe",
+    "args": ""
+  },
+  {
+    "id": "eventvwr",
+    "name": "事件查看器",
+    "category": "系统面板",
+    "description": "系统日志、报错与崩溃记录",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "eventvwr.msc",
+    "args": ""
+  },
+  {
+    "id": "regedit",
+    "name": "注册表编辑器",
+    "category": "系统面板",
+    "description": "手工修改注册表参数",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": true,
+    "kind": "panel",
+    "command": "regedit.exe",
+    "args": ""
+  },
+  {
+    "id": "msconfig",
+    "name": "系统配置",
+    "category": "系统面板",
+    "description": "启动方式、服务、引导选项",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": true,
+    "kind": "panel",
+    "command": "msconfig.exe",
+    "args": ""
+  },
+  {
+    "id": "startupfolder",
+    "name": "启动文件夹",
+    "category": "系统面板",
+    "description": "用户启动文件夹内容",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "explorer.exe",
+    "args": "shell:startup"
+  },
+  {
+    "id": "ncpa",
+    "name": "网络连接",
+    "category": "系统面板",
+    "description": "网卡状态与适配器设置",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "ncpa.cpl",
+    "args": ""
+  },
+  {
+    "id": "msinfo",
+    "name": "系统信息",
+    "category": "系统面板",
+    "description": "完整的软硬件环境清单",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "msinfo32.exe",
+    "args": ""
+  },
+  {
+    "id": "perfmon",
+    "name": "性能监视器",
+    "category": "系统面板",
+    "description": "长时间性能计数器记录",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "perfmon.msc",
+    "args": ""
+  },
+  {
+    "id": "taskschd",
+    "name": "任务计划程序",
+    "category": "系统面板",
+    "description": "计划任务与自启计划",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "taskschd.msc",
+    "args": ""
+  },
+  {
+    "id": "dfrgui",
+    "name": "优化驱动器",
+    "category": "系统面板",
+    "description": "TRIM / 碎片整理状态",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": true,
+    "kind": "panel",
+    "command": "dfrgui.exe",
+    "args": ""
+  },
+  {
+    "id": "cleanmgr",
+    "name": "磁盘清理",
+    "category": "系统面板",
+    "description": "清理系统盘垃圾",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "cleanmgr.exe",
+    "args": ""
+  },
+  {
+    "id": "optionalfeatures",
+    "name": "Windows 功能",
+    "category": "系统面板",
+    "description": "启用或关闭系统功能",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": true,
+    "kind": "panel",
+    "command": "optionalfeatures.exe",
+    "args": ""
+  },
+  {
+    "id": "appwiz",
+    "name": "程序和功能",
+    "category": "系统面板",
+    "description": "已安装软件与卸载",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "appwiz.cpl",
+    "args": ""
+  },
+  {
+    "id": "windowsupdate",
+    "name": "Windows 更新",
+    "category": "系统面板",
+    "description": "更新检查与暂停",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "explorer.exe",
+    "args": "ms-settings:windowsupdate"
+  },
+  {
+    "id": "about",
+    "name": "关于系统",
+    "category": "系统面板",
+    "description": "系统版本与设备信息",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "explorer.exe",
+    "args": "ms-settings:about"
+  },
+  {
+    "id": "compmgmt",
+    "name": "计算机管理",
+    "category": "系统面板",
+    "description": "设备、磁盘、服务、事件合集",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "compmgmt.msc",
+    "args": ""
+  },
+  {
+    "id": "dxdiag",
+    "name": "DirectX 诊断",
+    "category": "系统面板",
+    "description": "DirectX 组件与显示设备检查",
+    "exeNames": [],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "winget",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "panel",
+    "command": "dxdiag.exe",
+    "args": ""
+  },
+  {
+    "id": "coretemp",
+    "name": "Core Temp",
+    "category": "硬件监控",
+    "description": "CPU 温度 / 频率 / 功耗轻量监控（便携版）",
+    "exeNames": [
+      "coretemp64.exe",
+      "Core Temp x64.exe",
+      "CoreTemp.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "",
+    "url": "https://www.alcpu.com/CoreTemp/",
+    "needsAdmin": true,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "c2clatency",
+    "name": "C2C Latency",
+    "category": "压测验证",
+    "description": "L1 / L2 / L3 缓存延迟测试",
+    "exeNames": [
+      "c2clatency.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "superpi",
+    "name": "Super PI",
+    "category": "压测验证",
+    "description": "经典单线程 π 计算性能测试",
+    "exeNames": [
+      "superpi.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "batteryinfoview",
+    "name": "BatteryInfoView",
+    "category": "硬件监控",
+    "description": "笔记本电池健康 / 充放电信息",
+    "exeNames": [
+      "batteryinfoview.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "",
+    "url": "https://www.nirsoft.net/utils/battery_information_view.html",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "desktopok",
+    "name": "DesktopOK",
+    "category": "系统优化",
+    "description": "保存 / 恢复桌面图标布局",
+    "exeNames": [
+      "desktopok.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "",
+    "url": "https://www.softwareok.com/?seite=Freeware/DesktopOK",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "keytweak",
+    "name": "KeyTweak",
+    "category": "外设测试",
+    "description": "键盘按键重映射（改键）",
+    "exeNames": [
+      "keytweak.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "mousetester",
+    "name": "MouseTester",
+    "category": "外设测试",
+    "description": "鼠标回报率 / 延迟测试",
+    "exeNames": [
+      "mousetester.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "mouserate",
+    "name": "Mouse Rate Checker",
+    "category": "外设测试",
+    "description": "鼠标刷新率（Hz）查看",
+    "exeNames": [
+      "mouserate.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "",
+    "url": "",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  },
+  {
+    "id": "h2testw",
+    "name": "H2testw",
+    "category": "压测验证",
+    "description": "U 盘 / 存储卡真实容量与读写速度检测",
+    "exeNames": [
+      "h2testw.exe"
+    ],
+    "probePaths": [],
+    "wingetId": "",
+    "wingetSource": "",
+    "url": "https://www.heise.de/download/product/h2testw-50537",
+    "needsAdmin": false,
+    "kind": "tool",
+    "command": "",
+    "args": ""
+  }
+]

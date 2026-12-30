@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 /// 当前应用版本（显示在「检查更新」对话框里，与 pubspec.yaml 的 version 保持一致）。
-const kAppVersion = '2.2.0';
+const kAppVersion = '2.2.1';
 const kGithubUrl = 'https://github.com/GiuseppeLR/TuneBox';
 const kReleasesUrl = 'https://github.com/GiuseppeLR/TuneBox/releases';
 const _kLatestApi = 'https://api.github.com/repos/GiuseppeLR/TuneBox/releases/latest';

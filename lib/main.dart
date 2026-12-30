@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
+import 'bundled_tools.dart';
 import 'catalog.dart';
 import 'models.dart';
 import 'native.dart';
@@ -218,6 +219,10 @@ class _HomePageState extends State<HomePage> {
       _catalog = cat;
       _loaded = true;
     });
+    // 释放内置便携小工具到 <exeDir>\tools（只补缺失文件），随后扫描即可识别。
+    try {
+      await ensureBundledTools();
+    } catch (_) {}
     await _rescan();
   }
 
